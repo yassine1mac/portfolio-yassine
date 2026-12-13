@@ -334,6 +334,18 @@ p b {
 summary small {
   float: right;
 }
+.exp-head {
+  display: block;
+}
+.exp-impact {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  color: #93ccff;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
 #contact {
   background: radial-gradient(at bottom right, #103677, transparent);
 }

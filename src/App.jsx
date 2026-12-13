@@ -476,16 +476,47 @@ export default function App() {
               </p>
             </div>
           </div>
-          {data.experience.items.map((e) => (
-            <details key={e.company}>
-              <summary>
-                {e.company} · {e.role} <small>{e.date}</small>
-              </summary>
-              {e.highlights.map((h) => (
-                <p key={h}>{h}</p>
-              ))}
-            </details>
-          ))}
+          {data.experience.items.map((e) => {
+            const impact = {
+              "AgriData Consulting": t(
+                "Spark quality check: 91 s → 400 ms · hybrid RAG over ~987 SQL Server tables",
+                "Contrôle qualité Spark : 91 s → 400 ms · RAG hybride sur ~987 tables SQL Server",
+              ),
+              "OCP Group": t(
+                "ML model predicting RFP processing time · SLA tracking across SAP Ariba",
+                "Modèle ML de prédiction des délais RFP · suivi SLA sur SAP Ariba",
+              ),
+              "Groupe OCP": t(
+                "ML model predicting RFP processing time · SLA tracking across SAP Ariba",
+                "Modèle ML de prédiction des délais RFP · suivi SLA sur SAP Ariba",
+              ),
+              Independent: t(
+                "VOLTA loyalty app in production · maritime-fleet management platform delivered",
+                "App de fidélité VOLTA en production · plateforme de gestion de flotte maritime livrée",
+              ),
+              Indépendant: t(
+                "VOLTA loyalty app in production · maritime-fleet management platform delivered",
+                "App de fidélité VOLTA en production · plateforme de gestion de flotte maritime livrée",
+              ),
+              "Transparence Informatique": t(
+                "Interactive Power BI / Excel dashboards · automated recurring KPI workflows",
+                "Dashboards interactifs Power BI / Excel · workflows KPI récurrents automatisés",
+              ),
+            }[e.company];
+            return (
+              <details key={e.company}>
+                <summary>
+                  <span className="exp-head">
+                    {e.company} · {e.role} <small>{e.date}</small>
+                  </span>
+                  {impact && <span className="exp-impact">{impact}</span>}
+                </summary>
+                {e.highlights.map((h) => (
+                  <p key={h}>{h}</p>
+                ))}
+              </details>
+            );
+          })}
         </section>
         <section id="contact">
           <small>05 / Contact</small>
