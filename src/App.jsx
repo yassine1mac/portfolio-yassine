@@ -284,8 +284,8 @@ export default function App() {
               </a>
               <a
                 className="btn"
-                href={asset + "cv.pdf"}
-                download="Yassine-Chmirrou.pdf"
+                href={asset + "cv-" + t("en", "fr") + ".pdf"}
+                download={"Yassine-Chmirrou-CV-" + t("EN", "FR") + ".pdf"}
               >
                 <FiDownload />
                 {t("Download CV", "Mon CV")}
