@@ -60,6 +60,14 @@ try {
     await page.locator(".navigation button.btn").last().click();
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
+      for (const id of ["home", "work", "contact"]) {
+        await page
+          .locator("#" + id)
+          .evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await page.waitForTimeout(880);
+        await page.screenshot({ path: "/tmp/ti-" + width + "-" + id + ".png" });
+      }
+      await page.setViewportSize({ width, height: 900 });
       for (const i of [0, 2, 4, 3]) {
         await tabs.nth(i).click();
         await page.locator("#lab article").scrollIntoViewIfNeeded();
@@ -115,6 +123,7 @@ try {
       for (const b of await page.locator("button.row").all()) {
         await b.click();
         await page.locator("dialog > button").click();
+        await b.locator("picture img").evaluate((img) => img.decode());
       }
       for (const b of await page.locator("#lab > .actions button").all())
         await b.click();

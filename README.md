@@ -25,7 +25,7 @@ npm run dev -- --host 127.0.0.1
 
 React 18 et Vite servent la page sous `/portfolio-yassine/`. Les contenus bilingues se trouvent dans `src/App.jsx`, `src/translations.js` et les composants du laboratoire. Les CV sont `public/cv-fr.pdf` et `public/cv-en.pdf`. Le visuel social local est `public/og-image.png`.
 
-Les géométries du robot et du bras sont des créations procédurales locales dans `src/android.js` et `src/Scenes.jsx`. Aucun modèle GLB externe ni service 3D distant. Les schémas de Pepper et Thymio sont des illustrations originales. Three.js, React Three Fiber, Drei et Framer Motion sont sous licence MIT. Manrope est distribuée via Fontsource sous licence OFL 1.1.
+Les géométries du robot et du bras sont des créations procédurales locales dans `src/android.js` et `src/Scenes.jsx`. Aucun modèle GLB externe ni service 3D distant. Les schémas de Pepper et Thymio sont des illustrations originales. Three.js, React Three Fiber, Drei et Framer Motion sont sous licence MIT. Space Grotesk, Inter et JetBrains Mono sont distribuées via Fontsource sous licence OFL 1.1.
 
 Les scènes 3D sont chargées à la demande. Le rendu s’arrête hors champ. En mode mouvement réduit, sans WebGL 2 ou avec quatre processeurs logiques ou moins, le buste utilise `public/android.png` et les scènes utilisent des SVG statiques. La navigation reste disponible pas à pas en mode mouvement réduit.
 
@@ -41,3 +41,7 @@ npm run preview
 Le contrôle Playwright nécessite Chrome et le serveur de développement sur le port 5173. Il vérifie les interactions, les ancres, les PDF, la console et les largeurs de 320 à 1440 px. Les captures sont enregistrées dans /tmp. Pour régénérer le rendu de secours du buste, utiliser `node check.mjs --capture`.
 
 Le build produit `dist/`. Le workflow GitHub Pages existant publie sur la branche gh-pages après un push sur main ou un déclenchement manuel. Le build local reste indépendant du déploiement.
+
+### Visuels Titanium Intelligence
+
+Les huit couvertures WebP sont des compositions décoratives originales précalculées dans Three.js. Pour les régénérer avec Chrome et les dépendances installées, lancer `node scripts/titanium.mjs`. La main robotique de contact a été générée avec OpenAI ImageGen pour ce portfolio. Les visuels locaux de `public/titanium/` sont chargés à la demande.

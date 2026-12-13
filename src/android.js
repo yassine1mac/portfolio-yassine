@@ -35,12 +35,12 @@ export function mount(canvas, gl) {
       side: T.DoubleSide,
     });
   }
-  const white = metal(0xe4edff, 0.25, 0.49),
+  const white = metal(0xc0cbd5, 0.31, 0.78),
     dark = metal(0x151f32),
     steel = metal(0x63748c, 0.22),
     glass = metal(0x020712, 0.11, 0.58),
     led = new T.MeshBasicMaterial({ color: 0x68faff, side: T.DoubleSide }),
-    blue = new T.MeshBasicMaterial({ color: 0x007aff, side: T.DoubleSide });
+    blue = new T.MeshBasicMaterial({ color: 0x268baf, side: T.DoubleSide });
   function mesh(p, g, m, ...pos) {
     return add(p, new T.Mesh(g, m), ...pos);
   }
@@ -284,12 +284,21 @@ export function mount(canvas, gl) {
   box(body, led, 0, -0.52, 1.1, 0.36, 0.025, 0.02);
   for (const [color, power, x, y, z] of [
     [0xffffff, 2, -4, 6, 3],
-    [0x197aff, 6, 4, 2, -3],
-    [0x39ccff, 4, -4, 1, -2],
+    [0x6cb3d4, 3, 4, 2, -3],
+    [0xbdeeff, 3, -4, 1, -2],
   ])
     add(scene, new T.DirectionalLight(color, power), x, y, z);
   add(head, new T.PointLight(0x008aff, 0.21, 1), 0, -0.08, 1.23);
-  const rim = add(scene, new T.PointLight(0x298bff, 5, 7), 2, 1, 1);
+  const rim = add(scene, new T.PointLight(0x77bbd6, 5, 7), 2, 1, 1);
+  const halo = add(scene, new T.Group(), 0, 0.07, -2.05);
+  const brushed = metal(0x8699aa, 0.24, 0.97);
+  for (const [radius, gauge] of [
+    [2.48, 0.047],
+    [2.59, 0.01],
+    [2.65, 0.016],
+  ]) {
+    mesh(halo, new T.TorusGeometry(radius, gauge, 16, 160), brushed);
+  }
   let x = 0,
     y = 0,
     frame,
@@ -303,6 +312,11 @@ export function mount(canvas, gl) {
     if (time - last < 32) return;
     last = time;
     const t = time * 0.001;
+    halo.rotation.set(
+      0.28 + 0.09 * Math.sin(t * 0.28),
+      0.53 + 0.09 * Math.cos(t * 0.32),
+      -0.35,
+    );
     rim.position.set(2.4 + x * 2, 1.2 - y * 2, 1.3 + Math.sin(t * 0.75) * 0.6);
     rim.intensity = 4.5 + Math.sin(t * 1.6);
     body.rotation.y = -0.31 + 0.024 * Math.sin(t * 0.68);

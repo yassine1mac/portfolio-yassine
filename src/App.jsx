@@ -12,7 +12,7 @@ import {
   FiPause,
   FiPlay,
 } from "react-icons/fi";
-import "@fontsource-variable/manrope";
+import useFinish from "./useFinish";
 import translations from "./translations";
 import Experiment, { Vision } from "./Experiment";
 import { motion } from "framer-motion";
@@ -47,37 +47,14 @@ function Android({ paused }) {
   return (
     <div className="stage" aria-hidden="true">
       <svg viewBox="0 0 700 700">
-        {[242, 266, 281, 320].map((r, i) => (
-          <circle
-            key={r}
-            cx="350"
-            cy="320"
-            r={r}
-            fill="none"
-            stroke="#52acff"
-            strokeOpacity=".36"
-            strokeWidth={i === 2 ? 6 : 1}
-            strokeDasharray={["1 5", "160 12 4 22", "1 12", "400 80"][i]}
-          />
-        ))}
-        {Array.from({ length: 110 }, (_, i) => (
+        {Array.from({ length: 68 }, (_, i) => (
           <circle
             key={i}
             cx={(i * 137) % 700}
             cy={(i * i * 31) % 700}
             r={(i % 4) * 0.53}
-            fill="#64caff"
+            fill="#c9faff"
             opacity={0.2 + (i % 8) / 11}
-          />
-        ))}
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <path
-            key={i}
-            transform={"translate(0 " + i * 10 + ")"}
-            stroke="#217ffc"
-            opacity=".35"
-            fill="none"
-            d="M0 398H100L170 328H510L600 238H700"
           />
         ))}
       </svg>
@@ -96,6 +73,7 @@ export default function App() {
     [paused, pause] = useState(
       matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
+  useFinish(paused);
   const dialog = useRef();
   const t = (a, b) => (fr ? b : a);
   const data = translations[t("en", "fr")];
@@ -213,11 +191,12 @@ export default function App() {
   const contact = t("Contact Me", "Me contacter");
   return (
     <div className={paused ? "paused" : ""}>
+      <div className="spot" aria-hidden="true" />
       <header>
         <a href="#home" aria-label="Yassine Chmirrou">
           <svg width="62" height="38" viewBox="0 0 64 36">
             <path fill="white" d="M0 3H10L18 15L29 3H39L21 23V33H13V23Z" />
-            <path fill="#388dff" d="M43 3H64L58 10H46L32 26H54L48 33H25V23Z" />
+            <path fill="#9be6f5" d="M43 3H64L58 10H46L32 26H54L48 33H25V23Z" />
           </svg>
         </a>
         <nav className={menu ? "open" : ""}>
@@ -260,7 +239,7 @@ export default function App() {
               )}
             </div>
             <h1>
-              Yassine
+              <span>Yassine</span>
               <br />
               <span>Chmirrou</span>
             </h1>
@@ -370,54 +349,71 @@ export default function App() {
         <section id="work">
           <small>02 / {nav.work}</small>
           <h2>{t("Selected work", "Études de cas")}</h2>
-          {[
-            "agrimind",
-            "fala7bot",
-            "cheating",
-            "volta",
-            "sahbi",
-            "reviewsense",
-            "rag-chatbot",
-          ].map((key, i) => {
-            const p = caseList.find((a) => a.key === key);
-            return (
-              <button
-                className="row"
-                key={key}
-                onClick={() => {
-                  select(key);
-                  dialog.current.showModal();
-                }}
-              >
-                <small>
-                  {
-                    [
-                      "AgriData Consulting",
-                      "OCP Group",
-                      "Computer Vision",
-                      "Freelance",
-                      "ASR",
-                      "NLP",
-                      "RAG",
-                    ][i]
-                  }
-                </small>
-                <b>{p.title.split(" — ")[0]}</b>
-                <span>
-                  {i === 0 ? "91 s → 400 ms" : p.tech.slice(0, 2).join(" · ")}
-                </span>
-                <FiArrowUpRight />
-              </button>
-            );
-          })}
-          <a className="row" href="#lab" onClick={() => show(0)}>
-            <small>Master 2</small>
-            <b>Thymio II</b>
-            <span>
-              {t("Navigation · In training", "Navigation · En formation")}
-            </span>
-            <FiArrowRight />
-          </a>
+          <div className="gallery">
+            {[
+              "agrimind",
+              "fala7bot",
+              "cheating",
+              "volta",
+              "sahbi",
+              "reviewsense",
+              "rag-chatbot",
+            ].map((key, i) => {
+              const p = caseList.find((a) => a.key === key);
+              return (
+                <button
+                  className="row"
+                  key={key}
+                  onClick={() => {
+                    select(key);
+                    dialog.current.showModal();
+                  }}
+                >
+                  <picture aria-hidden="true">
+                    <img
+                      src={asset + "titanium/" + key + ".webp"}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
+                  <small>
+                    {
+                      [
+                        "AgriData Consulting",
+                        "OCP Group",
+                        "Computer Vision",
+                        "Freelance",
+                        "ASR",
+                        "NLP",
+                        "RAG",
+                      ][i]
+                    }
+                  </small>
+                  <b>{p.title.split(" — ")[0]}</b>
+                  <span>
+                    {i === 0 ? "91 s → 400 ms" : p.tech.slice(0, 2).join(" · ")}
+                  </span>
+                  <FiArrowUpRight />
+                </button>
+              );
+            })}
+            <a className="row" href="#lab" onClick={() => show(0)}>
+              <picture aria-hidden="true">
+                <img
+                  src={asset + "titanium/thymio.webp"}
+                  loading="lazy"
+                  alt=""
+                />
+              </picture>
+              <small>Master 2</small>
+              <b>Thymio II</b>
+              <span>
+                {t("Navigation · In training", "Navigation · En formation")}
+              </span>
+              <FiArrowRight />
+            </a>
+          </div>
           <dialog ref={dialog} aria-labelledby="case">
             <button
               aria-label={t("Close", "Fermer")}
@@ -599,6 +595,12 @@ export default function App() {
           })}
         </section>
         <section id="contact">
+          <img
+            className="hand"
+            alt=""
+            src={asset + "titanium/hand.jpg"}
+            loading="lazy"
+          />
           <small>05 / Contact</small>
           <h2>{contact}</h2>
           <p className="contact-location">
@@ -640,6 +642,10 @@ export default function App() {
           </ul>
         </section>
       </main>
+      <footer>
+        <span>Yassine Chmirrou</span>
+        <span aria-hidden="true">Titanium Intelligence</span>
+      </footer>
     </div>
   );
 }
