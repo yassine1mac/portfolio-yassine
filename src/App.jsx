@@ -12,6 +12,7 @@ import {
   FiPause,
   FiPlay,
 } from "react-icons/fi";
+import ProjectPreview from "./ProjectPreview";
 import useFinish from "./useFinish";
 import translations from "./translations";
 import Experiment, { Vision } from "./Experiment";
@@ -79,6 +80,36 @@ export default function App() {
   const data = translations[t("en", "fr")];
   const caseList = data.projects.items;
   const project = caseList.find((p) => p.key === selected);
+  const purpose = {
+    agrimind: t(
+      "Query agricultural data in natural language and flag anomalies.",
+      "Interroger les données agricoles en langage naturel et détecter les anomalies.",
+    ),
+    fala7bot: t(
+      "Predict how long procurement teams need to process an RFP.",
+      "Estimer le délai de traitement des appels d’offres pour les équipes achats.",
+    ),
+    cheating: t(
+      "Detect suspicious exam behaviour using pose and object detection.",
+      "Repérer les comportements suspects en examen à partir des gestes et des objets détectés.",
+    ),
+    volta: t(
+      "Validate loyalty stamps on a phone using rotating QR codes.",
+      "Valider les tampons d’une carte de fidélité mobile par QR code dynamique.",
+    ),
+    sahbi: t(
+      "Transcribe spoken Moroccan Arabic with a fine-tuned Whisper model.",
+      "Transcrire la parole en darija avec une version adaptée de Whisper.",
+    ),
+    reviewsense: t(
+      "Track guest sentiment across Booking, TripAdvisor and Google Maps.",
+      "Suivre la satisfaction des clients d’hôtels sur Booking, TripAdvisor et Google Maps.",
+    ),
+    "rag-chatbot": t(
+      "Search a document collection to answer questions in context.",
+      "Retrouver les passages utiles dans des documents pour répondre à une question.",
+    ),
+  };
   const architecture = {
     agrimind: [
       "React",
@@ -369,14 +400,7 @@ export default function App() {
                     dialog.current.showModal();
                   }}
                 >
-                  <picture aria-hidden="true">
-                    <img
-                      src={asset + "titanium/" + key + ".webp"}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
+                  <ProjectPreview id={key} t={t} />
                   <small>
                     {
                       [
@@ -391,23 +415,26 @@ export default function App() {
                     }
                   </small>
                   <b>{p.title.split(" — ")[0]}</b>
+                  <span className="purpose">{purpose[key]}</span>
                   <span>
-                    {i === 0 ? "91 s → 400 ms" : p.tech.slice(0, 2).join(" · ")}
+                    {i === 0
+                      ? "Spark · 91 s → 400 ms"
+                      : p.tech.slice(0, 2).join(" · ")}
                   </span>
                   <FiArrowUpRight />
                 </button>
               );
             })}
             <a className="row" href="#lab" onClick={() => show(0)}>
-              <picture aria-hidden="true">
-                <img
-                  src={asset + "titanium/thymio.webp"}
-                  loading="lazy"
-                  alt=""
-                />
-              </picture>
+              <ProjectPreview id="thymio" t={t} />
               <small>Master 2</small>
               <b>Thymio II</b>
+              <span className="purpose">
+                {t(
+                  "Explore autonomous navigation and obstacle avoidance in the lab.",
+                  "Explorer la navigation autonome et le contournement d’obstacles dans le labo.",
+                )}
+              </span>
               <span>
                 {t("Navigation · In training", "Navigation · En formation")}
               </span>
@@ -644,7 +671,6 @@ export default function App() {
       </main>
       <footer>
         <span>Yassine Chmirrou</span>
-        <span aria-hidden="true">Titanium Intelligence</span>
       </footer>
     </div>
   );

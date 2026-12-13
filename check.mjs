@@ -123,7 +123,11 @@ try {
       for (const b of await page.locator("button.row").all()) {
         await b.click();
         await page.locator("dialog > button").click();
-        await b.locator("picture img").evaluate((img) => img.decode());
+        await b
+          .locator(".preview img")
+          .evaluateAll((images) =>
+            Promise.all(images.map((img) => img.decode())),
+          );
       }
       for (const b of await page.locator("#lab > .actions button").all())
         await b.click();

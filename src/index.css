@@ -606,7 +606,7 @@ summary small {
   .row span {
     grid-column: 1;
   }
-  .row svg {
+  .row > svg {
     grid-column: 2;
     grid-row: 2;
   }
@@ -952,8 +952,7 @@ nav a:first-child:after {
 small,
 .base a:first-child,
 .pipeline,
-.availability,
-footer span:last-child {
+.availability {
   font-family: Jet, monospace;
 }
 .lang {
@@ -1207,7 +1206,7 @@ dialog,
 .gallery .row:nth-child(4n) {
   grid-column: span 7;
 }
-.row picture {
+.row .preview {
   width: 100%;
   height: clamp(260px, 28vw, 460px);
   display: grid;
@@ -1224,7 +1223,7 @@ dialog,
   margin-bottom: 16px;
   box-shadow: inset 0 0 0 1px #ffffff10;
 }
-.row:nth-child(3n + 1) picture {
+.row:nth-child(3n + 1) .preview {
   background: radial-gradient(
     ellipse at 50% 30%,
     #244e57,
@@ -1232,7 +1231,7 @@ dialog,
     #060f12
   );
 }
-.row:nth-child(3n) picture {
+.row:nth-child(3n) .preview {
   background: radial-gradient(
     ellipse at 28% 30%,
     #414950,
@@ -1240,14 +1239,15 @@ dialog,
     #0a0d11
   );
 }
-.row picture img {
+.row .preview img {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  top: 54px;
+  width: 91%;
+  height: calc(100% - 78px);
   object-fit: contain;
   transition: scale 0.75s cubic-bezier(0.17, 0.72, 0.24, 1);
 }
-.row picture:before {
+.row .preview:before {
   content: counter(project, decimal-leading-zero);
   font: 13px Jet;
   letter-spacing: 0.05em;
@@ -1257,7 +1257,7 @@ dialog,
   left: 22px;
   z-index: 1;
 }
-.row picture:after {
+.row .preview:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1277,13 +1277,13 @@ dialog,
   transform: perspective(1200px) rotateY(calc(var(--mx, 0) * 5deg))
     rotateX(calc(var(--my, 0) * -5deg));
 }
-.row:is(:hover, :focus-visible) picture:after {
+.row:is(:hover, :focus-visible) .preview:after {
   transform: translateX(100%);
 }
 .row:is(:hover, :focus-visible) img {
   scale: 1.06;
 }
-.gallery .row svg {
+.gallery .row > svg {
   position: absolute;
   right: 4px;
   bottom: 38px;
@@ -1294,7 +1294,7 @@ dialog,
   padding: 10px;
   transition: 0.35s;
 }
-.row:hover svg {
+.row:hover > svg {
   background: #d7e8ee;
   color: #111a22;
 }
@@ -1365,12 +1365,7 @@ footer {
   font-size: 21px;
   letter-spacing: -0.05em;
 }
-footer span:last-child {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #9aaebc;
-}
+
 :focus-visible {
   outline: 2px solid #b5eefc;
   outline-offset: 4px;
@@ -1435,7 +1430,7 @@ footer span:last-child {
   .gallery .row:nth-child(n) {
     grid-column: auto;
   }
-  .row picture {
+  .row .preview {
     height: clamp(215px, 62vw, 390px);
   }
   .contact-list,
@@ -1458,10 +1453,7 @@ footer span:last-child {
     gap: 16px;
     font-size: 17px;
   }
-  footer span:last-child {
-    font-size: 9px;
-    letter-spacing: 0.04em;
-  }
+
   #lab .actions {
     gap: 7px;
   }
@@ -1517,5 +1509,88 @@ footer span:last-child {
 @media (forced-colors: active) {
   h1 span {
     color: CanvasText;
+  }
+}
+.gallery .preview {
+  min-height: 320px;
+}
+.preview em {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  font: 11px Jet;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #d0eef7;
+}
+.gallery .row .purpose {
+  font: 400 15px/1.5 Inter;
+  color: #d2dbe4;
+  padding-right: 48px;
+  max-width: 60ch;
+}
+.gallery .row .steps {
+  width: min(86%, 390px);
+  margin-top: 32px;
+  display: grid;
+  gap: 14px;
+}
+.gallery .row .step {
+  border: 1px solid #a6eafa30;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  background: #070e17ad;
+  padding: 10px 15px;
+}
+.gallery .step span {
+  font: 500 clamp(13px, 1.1vw, 17px)/1.3 Inter;
+  color: white;
+}
+.step code {
+  display: block;
+  color: #a6c2d2;
+  font: 11px Jet;
+  margin-top: 3px;
+}
+.step svg {
+  color: var(--ice);
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+.step svg:last-child {
+  position: absolute;
+  left: 48%;
+  top: 100%;
+  height: 15px;
+}
+.gallery .row .preview img {
+  filter: drop-shadow(0 10px 14px #0004);
+}
+.gallery .row > svg {
+  bottom: 42px;
+}
+@media (max-width: 600px) {
+  .gallery .row .preview {
+    min-height: 0;
+    height: 68vw;
+  }
+  .gallery .row .preview:has(.steps) {
+    height: 310px;
+  }
+  .gallery .row .steps {
+    width: 91%;
+  }
+  .gallery .row .step {
+    padding: 9px 11px;
+  }
+  .preview em {
+    font-size: 10px;
+  }
+  .gallery .row .purpose {
+    font-size: 14px;
   }
 }

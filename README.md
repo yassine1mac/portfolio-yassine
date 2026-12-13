@@ -44,4 +44,4 @@ Le build produit `dist/`. Le workflow GitHub Pages existant publie sur la branch
 
 ### Visuels Titanium Intelligence
 
-Les huit couvertures WebP sont des compositions décoratives originales précalculées dans Three.js. Pour les régénérer avec Chrome et les dépendances installées, lancer `node scripts/titanium.mjs`. La main robotique de contact a été générée avec OpenAI ImageGen pour ce portfolio. Les visuels locaux de `public/titanium/` sont chargés à la demande.
+La galerie utilise les interfaces locales d’AgriMind et ReviewSense avec des données fictives, deux captures des simulations du laboratoire et quatre schémas fonctionnels bilingues. Les captures sont dans `public/projects/`. La main robotique de contact a été générée avec OpenAI ImageGen pour ce portfolio. Les visuels locaux de `public/titanium/` sont chargés à la demande.
