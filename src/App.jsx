@@ -86,6 +86,31 @@ function Android({ paused }) {
     </div>
   );
 }
+function ThymioVisual() {
+  const [hasMedia, setHasMedia] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch(asset + "thymio.gif", { method: "HEAD" })
+      .then((r) => {
+        if (active && r.ok) setHasMedia(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+  if (hasMedia) {
+    return (
+      <img
+        className="diagram thymio-media"
+        src={asset + "thymio.gif"}
+        alt=""
+        loading="lazy"
+      />
+    );
+  }
+  return <Diagram mode={0} />;
+}
 export default function App() {
   const [fr, language] = useState(location.search.includes("lang=fr")),
     [menu, toggle] = useState(false),
@@ -440,7 +465,7 @@ export default function App() {
             ))}
           </div>
           <article className="split">
-            <Diagram mode={lab} />
+            {lab === 0 ? <ThymioVisual /> : <Diagram mode={lab} />}
             <div>
               <small>
                 {lab === 3

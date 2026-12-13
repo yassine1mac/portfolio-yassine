@@ -272,6 +272,15 @@ h3 {
   color: #639cff;
   margin-bottom: 26px;
 }
+.thymio-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid #20354e;
+  background: #060d18;
+}
 .d5,
 .d1 {
   color: #39e7fa;
