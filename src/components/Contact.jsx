@@ -133,7 +133,7 @@ export default function Contact({ language = "en" }) {
 
             <div className="pt-6 flex flex-wrap gap-3">
               <a
-                href="https://github.com/YassineChmirrou"
+                href="https://github.com/yassine1mac"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-pill border font-mono text-xs uppercase tracking-widest transition-colors hover:border-white"

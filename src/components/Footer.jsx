@@ -34,7 +34,7 @@ export default function Footer({ language = "en" }) {
         </div>
         <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-widest">
           <a
-            href="https://github.com/YassineChmirrou"
+            href="https://github.com/yassine1mac"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:opacity-70 transition-opacity"

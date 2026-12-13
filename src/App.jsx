@@ -272,7 +272,7 @@ export default function App() {
               <FiArrowDown />
               {t("Scroll to explore", "Défiler")}
             </a>
-            <a aria-label="GitHub" href="https://github.com/YassineChmirrou">
+            <a aria-label="GitHub" href="https://github.com/yassine1mac">
               <FiGithub />
             </a>
             <a

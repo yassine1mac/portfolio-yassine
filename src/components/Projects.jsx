@@ -31,7 +31,7 @@ const projectMeta = {
   sahbi: { monogram: "SB", demo: "#", code: "#" },
   volta: { monogram: "VO", demo: "#", code: "#" },
   reviewsense: { monogram: "RS", demo: "#", code: "#" },
-  cheating: { monogram: "CD", demo: "#", code: "https://github.com/YassineChmirrou/Cheating-Detection" },
+  cheating: { monogram: "CD", demo: "#", code: "https://github.com/yassine1mac/Cheating-Detection" },
   "rag-chatbot": { monogram: "RC", demo: "#", code: "#" }
 };
 
