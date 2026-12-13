@@ -556,7 +556,7 @@ summary small {
     top: auto;
     width: 120%;
     margin: 0 -10%;
-    height: min(110vw, 580px);
+    height: min(72vw, 360px);
     right: auto;
   }
   #home {
