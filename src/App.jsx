@@ -1,159 +1,500 @@
-import React, { useState, useEffect, Suspense, lazy } from "react";
-
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Footer from "./components/Footer";
-import ErrorBoundary from "./components/ErrorBoundary";
-import LoadingScreen from "./components/LoadingScreen";
-import ScrollToTop from "./components/ScrollToTop";
-import ScrollProgress from "./components/ScrollProgress";
-import SectionRail from "./components/SectionRail";
-import LanguageToggle from "./components/LanguageToggle";
-
-const AboutMe = lazy(() => import("./components/AboutMe"));
-const Projects = lazy(() => import("./components/Projects"));
-const Experience = lazy(() => import("./components/Experience"));
-const Education = lazy(() => import("./components/Education"));
-const Skills = lazy(() => import("./components/Skills"));
-const TechStack = lazy(() => import("./components/TechStack"));
-const Robotics = lazy(() => import("./components/Robotics"));
-const Certifications = lazy(() => import("./components/Certifications"));
-const Testimonials = lazy(() => import("./components/Testimonials"));
-const Contact = lazy(() => import("./components/Contact"));
-
-function SectionLoader() {
+import React, { useEffect, useRef, useState } from "react";
+import {
+  FiArrowUpRight,
+  FiArrowRight,
+  FiArrowDown,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiMenu,
+  FiX,
+  FiPause,
+  FiPlay,
+} from "react-icons/fi";
+import "@fontsource-variable/manrope";
+import translations from "./translations";
+import Diagram from "./Diagram";
+const mail = "yassinechmirrou1@gmail.com";
+const asset = import.meta.env.BASE_URL;
+function Android({ paused }) {
+  const ref = useRef();
+  useEffect(() => {
+    if (
+      paused ||
+      navigator.hardwareConcurrency <= 4 ||
+      navigator.connection?.saveData
+    )
+      return;
+    let active = true,
+      stop;
+    const canvas = ref.current;
+    const gl = canvas.getContext("webgl2", { alpha: true, antialias: true });
+    if (gl)
+      import("./android")
+        .then(({ mount }) => {
+          if (active) stop = mount(canvas, gl);
+        })
+        .catch(() => (canvas.style.opacity = 0));
+    return () => {
+      active = false;
+      stop?.();
+      canvas.style.opacity = 0;
+    };
+  }, [paused]);
   return (
-    <div className="flex items-center justify-center py-20" role="status" aria-label="Loading section">
-      <span className="font-mono text-sm" style={{ color: "var(--fg-muted)" }}>…</span>
+    <div className="stage" aria-hidden="true">
+      <svg viewBox="0 0 700 700">
+        {[242, 266, 281, 320].map((r, i) => (
+          <circle
+            key={r}
+            cx="350"
+            cy="320"
+            r={r}
+            fill="none"
+            stroke="#52acff"
+            strokeOpacity=".36"
+            strokeWidth={i === 2 ? 6 : 1}
+            strokeDasharray={["1 5", "160 12 4 22", "1 12", "400 80"][i]}
+          />
+        ))}
+        {Array.from({ length: 110 }, (_, i) => (
+          <circle
+            key={i}
+            cx={(i * 137) % 700}
+            cy={(i * i * 31) % 700}
+            r={(i % 4) * 0.53}
+            fill="#64caff"
+            opacity={0.2 + (i % 8) / 11}
+          />
+        ))}
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <path
+            key={i}
+            transform={"translate(0 " + i * 10 + ")"}
+            stroke="#217ffc"
+            opacity=".35"
+            fill="none"
+            d="M0 398H100L170 328H510L600 238H700"
+          />
+        ))}
+      </svg>
+      <div className="model">
+        <img src={asset + "android.png"} alt="" />
+        <canvas ref={ref} />
+      </div>
     </div>
   );
 }
-
-function SectionDivider() {
-  return (
-    <div className="max-w-7xl mx-auto px-6">
-      <div className="section-divider" />
-    </div>
-  );
-}
-
-function readInitialTheme() {
-  if (typeof document === "undefined") return "dark";
-  return document.documentElement.classList.contains("dark") ? "dark" : "light";
-}
-
-function readInitialLanguage() {
-  if (typeof window === "undefined") return "en";
-  try {
-    const stored = localStorage.getItem("lang");
-    if (stored === "fr" || stored === "en") return stored;
-    return (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
-  } catch (e) {
-    return "en";
-  }
-}
-
 export default function App() {
-  const [theme, setTheme] = useState(readInitialTheme);
-  const [language, setLanguage] = useState(readInitialLanguage);
-  const [isLoading, setIsLoading] = useState(true);
-
+  const [fr, language] = useState(location.search.includes("lang=fr")),
+    [menu, toggle] = useState(false),
+    [selected, select] = useState("agrimind"),
+    [lab, show] = useState(0),
+    [paused, pause] = useState(
+      matchMedia("(prefers-reduced-motion: reduce)").matches,
+    );
+  const dialog = useRef();
+  const t = (a, b) => (fr ? b : a);
+  const data = translations[t("en", "fr")];
+  const caseList = data.projects.items;
+  const project = caseList.find((p) => p.key === selected);
+  const architecture = {
+    agrimind: [
+      "React",
+      "FastAPI",
+      "FAISS + BM25 + RRF",
+      "Qwen / Phi-3",
+      "SQL Server",
+    ],
+    fala7bot: [
+      "SAP Ariba",
+      t("RFP data", "Données RFP"),
+      t("Time prediction", "Estimation du délai"),
+    ],
+    cheating: ["MediaPipe", "CNN + LSTM"],
+    volta: ["React Native", "Express", "PostgreSQL"],
+    sahbi: ["Darija", "Whisper + LoRA", t("Transcription", "Transcription")],
+  };
+  const nav = {
+    home: t("Home", "Accueil"),
+    expertise: "Expertise",
+    work: t("Projects", "Projets"),
+    lab: t("Robotics", "Robotique"),
+    about: t("About", "Parcours"),
+  };
+  const topics = [
+    [
+      "Thymio II",
+      t(
+        "How can a mobile robot reach a target while avoiding obstacles? This schematic shows a planned detour and simulated LiDAR rays. My Thymio coursework focuses on sensing, ROS 2 and autonomous navigation.",
+        "Comment atteindre une cible en évitant les obstacles ? Le schéma illustre un détour planifié et des rayons LiDAR simulés. Sur Thymio, j’étudie les capteurs, ROS 2 et la navigation autonome.",
+      ),
+    ],
+    [
+      "Pepper",
+      t(
+        "Human–robot interaction. I study how perception, speech and gesture work together in a dialogue. The illustration shows a greeting gesture.",
+        "Interaction humain-robot. J’étudie comment associer perception, parole et gestes dans un dialogue. Le schéma illustre un geste de salutation.",
+      ),
+    ],
+    [
+      t("Robot arm", "Bras articulé"),
+      t(
+        "Planning and control. This two-joint illustration shows how joint rotations combine to move a gripper.",
+        "Planification et commande. Cette illustration montre comment les rotations de deux articulations déplacent une pince.",
+      ),
+    ],
+    [
+      "Computer Vision",
+      t(
+        "Illustrative tracking boxes. In my exam project, YOLO detects objects while MediaPipe extracts pose landmarks for temporal analysis.",
+        "Exemple de suivi par boîtes englobantes. Dans mon projet de surveillance d’examens, YOLO détecte les objets et MediaPipe extrait les points de posture pour l’analyse temporelle.",
+      ),
+    ],
+  ];
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 500);
-    return () => clearTimeout(timer);
+    document.documentElement.lang = t("en", "fr");
+    history.replaceState(
+      null,
+      "",
+      location.pathname + t("", "?lang=fr") + location.hash,
+    );
+    document.querySelector("meta[name=description]").content =
+      t(
+        "AI, Big Data, Computer Vision and Robotics projects by Yassine Chmirrou.",
+        "Projets IA, Big Data, vision par ordinateur et robotique de Yassine Chmirrou.",
+      ) + " AgriMind, Spark, OCP Group, Université de Lorraine.";
+  }, [fr]);
+  useEffect(() => {
+    const m = matchMedia("(prefers-reduced-motion: reduce)"),
+      change = () => pause(m.matches);
+    m.addEventListener("change", change);
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add("seen");
+      }),
+    );
+    document.querySelectorAll("section").forEach((el) => observer.observe(el));
+    return () => {
+      m.removeEventListener("change", change);
+      observer.disconnect();
+    };
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    try {
-      localStorage.setItem("theme", theme);
-    } catch (e) { /* ignore */ }
-  }, [theme]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("lang", language);
-    } catch (e) { /* ignore */ }
-    document.documentElement.setAttribute("lang", language);
-  }, [language]);
-
+  const contact = t("Contact Me", "Me contacter");
   return (
-    <ErrorBoundary>
-      {isLoading ? (
-        <LoadingScreen />
-      ) : (
-        <div className="min-h-screen font-sans" style={{ backgroundColor: "var(--bg)", color: "var(--fg)" }}>
-          <ScrollProgress />
-          <SectionRail />
-
-          <Navbar theme={theme} setTheme={setTheme} language={language} />
-          <LanguageToggle language={language} setLanguage={setLanguage} />
-
-          <main id="main-content" role="main">
-            <Hero language={language} />
-
-            <Suspense fallback={<SectionLoader />}>
-              <AboutMe language={language} />
-            </Suspense>
-
-            <SectionDivider />
-
-            <Suspense fallback={<SectionLoader />}>
-              <Projects language={language} />
-            </Suspense>
-
-            <SectionDivider />
-
-            <Suspense fallback={<SectionLoader />}>
-              <Experience language={language} />
-            </Suspense>
-
-            <SectionDivider />
-
-            <Suspense fallback={<SectionLoader />}>
-              <Education language={language} />
-            </Suspense>
-
-            <SectionDivider />
-
-            <Suspense fallback={<SectionLoader />}>
-              <Skills language={language} />
-            </Suspense>
-
-            <SectionDivider />
-
-            <Suspense fallback={<SectionLoader />}>
-              <TechStack language={language} />
-            </Suspense>
-
-            <SectionDivider />
-
-            <Suspense fallback={<SectionLoader />}>
-              <Robotics language={language} />
-            </Suspense>
-
-            <SectionDivider />
-
-            <Suspense fallback={<SectionLoader />}>
-              <Certifications language={language} />
-            </Suspense>
-
-            <SectionDivider />
-
-            <Suspense fallback={<SectionLoader />}>
-              <Testimonials language={language} />
-            </Suspense>
-
-            <Suspense fallback={<SectionLoader />}>
-              <Contact language={language} />
-            </Suspense>
-          </main>
-
-          <Footer language={language} />
-          <ScrollToTop />
+    <div className={paused ? "paused" : ""}>
+      <header>
+        <a href="#home" aria-label="Yassine Chmirrou">
+          <svg width="62" height="38" viewBox="0 0 64 36">
+            <path fill="white" d="M0 3H10L18 15L29 3H39L21 23V33H13V23Z" />
+            <path fill="#388dff" d="M43 3H64L58 10H46L32 26H54L48 33H25V23Z" />
+          </svg>
+        </a>
+        <nav className={menu ? "open" : ""}>
+          {Object.entries(nav).map(([id, label]) => (
+            <a key={id} href={"#" + id} onClick={() => toggle(false)}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <button
+          className="lang"
+          aria-label={t("Switch to French", "Passer en anglais")}
+          onClick={() => language(!fr)}
+        >
+          <span className={!fr ? "current" : ""}>EN</span> /{" "}
+          <span className={fr ? "current" : ""}>FR</span>
+        </button>
+        <a className="btn compact" href="#contact">
+          {contact}
+          <FiArrowUpRight />
+        </a>
+        <button
+          className="menu"
+          aria-label="Menu"
+          aria-expanded={menu}
+          onClick={() => toggle(!menu)}
+        >
+          {menu ? <FiX /> : <FiMenu />}
+        </button>
+      </header>
+      <main>
+        <div id="home">
+          <Android paused={paused} />
+          <div className="copy">
+            <div className="availability">
+              <i />
+              {t(
+                "Available for an internship from mid-March 2027",
+                "Disponible en stage dès mi-mars 2027",
+              )}
+            </div>
+            <h1>
+              Yassine
+              <br />
+              <span>Chmirrou</span>
+            </h1>
+            <strong>
+              {t(
+                "AI, Big Data & Robotics Engineer",
+                "Ingénieur IA, Big Data & Robotique",
+              )}
+            </strong>
+            <p>
+              {t(
+                "From Data to Intelligence.",
+                "De la donnée à l’intelligence.",
+              )}
+              <br />
+              {t(
+                "From Intelligence to Robotics.",
+                "De l’intelligence à la robotique.",
+              )}
+            </p>
+            <div className="actions">
+              <a className="btn primary" href="#work">
+                {t("Explore My Work", "Mes projets")}
+                <FiArrowRight />
+              </a>
+              <a
+                className="btn"
+                href={asset + "cv.pdf"}
+                download="Yassine-Chmirrou.pdf"
+              >
+                <FiDownload />
+                {t("Download CV", "Mon CV")}
+              </a>
+            </div>
+          </div>
+          <div className="base">
+            <a href="#expertise">
+              <FiArrowDown />
+              {t("Scroll to explore", "Défiler")}
+            </a>
+            <a aria-label="GitHub" href="https://github.com/YassineChmirrou">
+              <FiGithub />
+            </a>
+            <a
+              aria-label="LinkedIn"
+              href="https://linkedin.com/in/yassinechmirrou"
+            >
+              <FiLinkedin />
+            </a>
+            <a aria-label="Email" href={"mailto:" + mail}>
+              <FiMail />
+            </a>
+            <button
+              aria-label={
+                paused
+                  ? t("Play animations", "Animer")
+                  : t("Pause animations", "Suspendre les animations")
+              }
+              onClick={() => pause(!paused)}
+            >
+              {paused ? <FiPlay /> : <FiPause />}
+            </button>
+          </div>
         </div>
-      )}
-    </ErrorBoundary>
+        <section id="expertise">
+          <small>01 / Expertise</small>
+          <h2>
+            {t("Three fields, one system.", "Trois domaines, un système.")}
+          </h2>
+          <div className="grid">
+            {[
+              [
+                t("Artificial Intelligence", "Intelligence artificielle"),
+                "LLMs · RAG · Deep Learning · Computer Vision",
+              ],
+              [
+                "Big Data Engineering",
+                t(
+                  "Apache Spark · SQL Server · Distributed pipelines",
+                  "Apache Spark · SQL Server · Pipelines distribués",
+                ),
+              ],
+              [
+                t(
+                  "Robotics & Autonomous Systems",
+                  "Robotique et systèmes autonomes",
+                ),
+                t(
+                  "ROS 2 · Perception · Planning · Control",
+                  "ROS 2 · Perception · Planification · Commande",
+                ),
+              ],
+            ].map(([title, desc], i) => (
+              <article key={title}>
+                <Diagram mode={[4, 5, 2][i]} />
+                <small>
+                  {i === 2
+                    ? t("Currently learning", "En apprentissage")
+                    : t("Applied in projects", "En pratique")}
+                </small>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="work">
+          <small>02 / {nav.work}</small>
+          <h2>{t("Selected work", "Études de cas")}</h2>
+          {[
+            "agrimind",
+            "fala7bot",
+            "cheating",
+            "volta",
+            "sahbi",
+            "reviewsense",
+            "rag-chatbot",
+          ].map((key, i) => {
+            const p = caseList.find((a) => a.key === key);
+            return (
+              <button
+                className="row"
+                key={key}
+                onClick={() => {
+                  select(key);
+                  dialog.current.showModal();
+                }}
+              >
+                <small>
+                  {
+                    [
+                      "AgriData Consulting",
+                      "OCP Group",
+                      "Computer Vision",
+                      "Freelance",
+                      "ASR",
+                      "NLP",
+                      "RAG",
+                    ][i]
+                  }
+                </small>
+                <b>{p.title.split(" — ")[0]}</b>
+                <span>
+                  {i === 0 ? "91 s → 400 ms" : p.tech.slice(0, 2).join(" · ")}
+                </span>
+                <FiArrowUpRight />
+              </button>
+            );
+          })}
+          <a className="row" href="#lab" onClick={() => show(0)}>
+            <small>Master 2</small>
+            <b>Thymio II</b>
+            <span>
+              {t("Navigation · In training", "Navigation · En formation")}
+            </span>
+            <FiArrowRight />
+          </a>
+          <dialog ref={dialog} aria-labelledby="case">
+            <button
+              aria-label={t("Close", "Fermer")}
+              onClick={() => dialog.current.close()}
+            >
+              <FiX />
+            </button>
+            <small>{project.categoryLabel}</small>
+            <h3 id="case">{project.title}</h3>
+            {selected === "cheating" && <Diagram mode={3} />}
+            {architecture[selected] && (
+              <ol className="pipeline">
+                {architecture[selected].map((node) => (
+                  <li key={node}>{node}</li>
+                ))}
+              </ol>
+            )}
+            {selected === "agrimind" && (
+              <div className="metric">
+                91 s → 400 ms{" "}
+                <small>
+                  {t("One Spark quality check", "Un contrôle qualité Spark")}
+                </small>
+              </div>
+            )}
+            <p>
+              {project.description
+                .split("**")
+                .map((v, i) => (i % 2 ? <b key={i}>{v}</b> : v))}
+            </p>
+            <small>{project.tech.join(" · ")}</small>
+          </dialog>
+        </section>
+        <section id="lab">
+          <small>
+            03 / {t("Interactive illustrations", "Illustrations interactives")}
+          </small>
+          <h2>{nav.lab}</h2>
+          <div className="actions">
+            {topics.map(([name], i) => (
+              <button
+                className="btn"
+                aria-pressed={i === lab}
+                key={i}
+                onClick={() => show(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <article className="split">
+            <Diagram mode={lab} />
+            <div>
+              <small>
+                {lab === 3
+                  ? "Computer Vision"
+                  : t("In training · Master 2", "En apprentissage · Master 2")}
+              </small>
+              <h3>{topics[lab][0]}</h3>
+              <p>{topics[lab][1]}</p>
+            </div>
+          </article>
+        </section>
+        <section id="about">
+          <small>04 / {nav.about}</small>
+          <div className="split">
+            <img
+              src={asset + "profile-yassine.jpg"}
+              alt="Yassine Chmirrou"
+              loading="lazy"
+            />
+            <div>
+              <h2>Yassine Chmirrou</h2>
+              <p>
+                {t(
+                  "I graduated from ENSA Tétouan in 2026 with a state engineering degree in Big Data and AI. As vice president of AI Geeks Club (2024–2026), I led workshops and mentored students.",
+                  "Diplômé de l’ENSA Tétouan en 2026, je suis ingénieur d’État en Big Data et IA. Vice-président du club AI Geeks (2024–2026), j’ai animé des ateliers et accompagné des étudiants.",
+                )}
+              </p>
+              <p>
+                {t(
+                  "I’m now studying AI, Vision and Robotics in the second year of my master’s at Université de Lorraine, France.",
+                  "Je poursuis un Master 2 Intelligence Artificielle, Vision et Robotique à l’Université de Lorraine, en France.",
+                )}
+              </p>
+            </div>
+          </div>
+          {data.experience.items.map((e) => (
+            <details key={e.company}>
+              <summary>
+                {e.company} · {e.role} <small>{e.date}</small>
+              </summary>
+              {e.highlights.map((h) => (
+                <p key={h}>{h}</p>
+              ))}
+            </details>
+          ))}
+        </section>
+        <section id="contact">
+          <small>05 / Contact</small>
+          <h2>{contact}</h2>
+          <a href={"mailto:" + mail}>
+            {mail} <FiArrowUpRight />
+          </a>
+        </section>
+      </main>
+    </div>
   );
 }

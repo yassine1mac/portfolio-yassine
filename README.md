@@ -1,75 +1,33 @@
-# Getting Started with Create React App
+# Yassine Chmirrou — AI, Big Data & Robotics
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portfolio bilingue sous React 18, Vite et Three.js. La page présente les projets industriels et freelance, les travaux personnels et les apprentissages en robotique à l’Université de Lorraine.
 
-## Available Scripts
+## Développement
 
-In the project directory, you can run:
+Utiliser Node.js 22 et npm.
 
-### `npm start`
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Ouvrir [la version anglaise](http://127.0.0.1:5173/portfolio-yassine/) ou [la version française](http://127.0.0.1:5173/portfolio-yassine/?lang=fr).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Contrôles
 
-### `npm test`
+Avec le serveur sur le port 5173 et Google Chrome installé, lancer `node check.mjs`. Playwright ouvre les fiches et les vues du laboratoire, alterne les langues, vérifie le PDF, les ancres et les débordements horizontaux à 320, 390, 900 et 1440 pixels. Les captures sont écrites dans /tmp. Les profils externes ne sont pas testés.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```sh
+npm run build
+npm run preview
+```
 
-### `npm run build`
+Le build statique est généré dans `dist/`. Le chemin GitHub Pages est défini dans `vite.config.js`. Le workflow existant publie sur la branche gh-pages après un push sur main ou un déclenchement manuel.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Contenu et rendu
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# portfolio-yassine
-
-
-[![Deploy](https://img.shields.io/github/deployments/yassine1mac/portfolio-yassine/github-pages?label=live%20site)](https://yassine1mac.github.io/portfolio-yassine/)
-
+- `src/App.jsx` contient la navigation, le profil, les fiches et le laboratoire. Les descriptions et les expériences bilingues proviennent de `src/translations.js`.
+- `src/android.js` crée le buste original par géométrie procédurale. Le module WebGL 2 est importé à la demande. Le rendu est suspendu hors écran et la densité de pixels plafonnée à 1,6.
+- `public/android.png` prend le relais en mode mouvement réduit, en économie de données, avec quatre processeurs logiques ou moins ou sans WebGL 2. Régénérer ce fichier avec `node check.mjs --capture` après modification du modèle.
+- `src/Diagram.jsx` illustre les concepts en SVG. Les trajectoires, rayons LiDAR et détections sont simulés. Ils ne représentent pas des mesures expérimentales.
+- Remplacer `public/profile-yassine.jpg` et `public/cv.pdf` pour actualiser les documents. La police Manrope est servie localement via Fontsource.
