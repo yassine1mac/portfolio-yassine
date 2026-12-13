@@ -1,33 +1,48 @@
-# Yassine Chmirrou — AI, Big Data & Robotics
+# Portfolio 2027 · Yassine Chmirrou
 
-Portfolio bilingue sous React 18, Vite et Three.js. La page présente les projets industriels et freelance, les travaux personnels et les apprentissages en robotique à l’Université de Lorraine.
+Personal site of an AI, Big Data & Robotics engineer: projects, experience, robotics work in progress and contact.
+**Live:** [yassine1mac.github.io/portfolio-yassine](https://yassine1mac.github.io/portfolio-yassine/)
 
-## Développement
 
-Utiliser Node.js 22 et npm.
+## Highlights
 
-```sh
+- Bilingual content (English / French) with a language toggle; all copy lives in `src/translations.js`
+- Sections: About, Projects, Robotics & Autonomous Systems, Experience, Education, Skills, Certifications, Contact
+- Light and dark themes, animated particle background, interactive Text-to-SQL terminal in the hero
+- Sections are code-split and loaded lazily
+
+## Stack
+
+React 18 · Vite 6 · Tailwind CSS · Framer Motion · tsParticles · GitHub Actions → GitHub Pages
+
+## Run locally
+
+Requires Node.js 18+.
+
+```bash
+git clone https://github.com/yassine1mac/portfolio-yassine.git
+cd portfolio-yassine
 npm ci
-npm run dev -- --host 127.0.0.1
+npm run dev        # http://localhost:5173/portfolio-yassine/
+npm run build      # production build in dist/
+npm run preview    # serve the production build
 ```
 
-Ouvrir [la version anglaise](http://127.0.0.1:5173/portfolio-yassine/) ou [la version française](http://127.0.0.1:5173/portfolio-yassine/?lang=fr).
+## Deployment
 
-## Contrôles
+Every push to `main` runs [`.github/workflows`](.github/workflows): `npm ci`, `npm run build`, then publishes `dist/` to the `gh-pages` branch. The Vite `base` is `/portfolio-yassine/`, matching the GitHub Pages path.
 
-Avec le serveur sur le port 5173 et Google Chrome installé, lancer `node check.mjs`. Playwright ouvre les fiches et les vues du laboratoire, alterne les langues, vérifie le PDF, les ancres et les débordements horizontaux à 320, 390, 900 et 1440 pixels. Les captures sont écrites dans /tmp. Les profils externes ne sont pas testés.
+## Structure
 
-```sh
-npm run build
-npm run preview
+```
+src/
+  App.jsx              page layout and lazy-loaded sections
+  translations.js      all EN / FR text
+  components/          one component per section (Hero, Projects, Robotics, Experience, ...)
+  hooks/               scroll-reveal and typewriter hooks
+public/                images, CV (cv.pdf), favicons
 ```
 
-Le build statique est généré dans `dist/`. Le chemin GitHub Pages est défini dans `vite.config.js`. Le workflow existant publie sur la branche gh-pages après un push sur main ou un déclenchement manuel.
+---
 
-## Contenu et rendu
-
-- `src/App.jsx` contient la navigation, le profil, les fiches et le laboratoire. Les descriptions et les expériences bilingues proviennent de `src/translations.js`.
-- `src/android.js` crée le buste original par géométrie procédurale. Le module WebGL 2 est importé à la demande. Le rendu est suspendu hors écran et la densité de pixels plafonnée à 1,6.
-- `public/android.png` prend le relais en mode mouvement réduit, en économie de données, avec quatre processeurs logiques ou moins ou sans WebGL 2. Régénérer ce fichier avec `node check.mjs --capture` après modification du modèle.
-- `src/Diagram.jsx` illustre les concepts en SVG. Les trajectoires, rayons LiDAR et détections sont simulés. Ils ne représentent pas des mesures expérimentales.
-- Remplacer `public/profile-yassine.jpg` et `public/cv.pdf` pour actualiser les documents. La police Manrope est servie localement via Fontsource.
+© Yassine Chmirrou. Content, CV and images are not licensed for reuse.
