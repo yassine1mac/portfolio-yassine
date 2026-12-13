@@ -30,13 +30,12 @@ function Card({ q }) {
   return (
     <figure
       ref={ref}
-      className="reveal relative rounded-card border p-6 md:p-8"
-      style={{ backgroundColor: "var(--surface)", borderColor: "var(--hairline)" }}
+      className="reveal relative card-neuro p-6 md:p-8"
     >
       <span
         aria-hidden
         className="font-display absolute top-3 left-4 text-6xl leading-none select-none"
-        style={{ color: "var(--accent)", opacity: 0.35 }}
+        style={{ color: "var(--electric)", opacity: 0.35 }}
       >
         “
       </span>
@@ -86,7 +85,7 @@ export default function Testimonials({ language = "en" }) {
           <a
             href="#contact"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest"
-            style={{ color: "var(--accent)" }}
+            style={{ color: "var(--electric-bright)" }}
           >
             {t.ctaButton} <span aria-hidden>→</span>
           </a>

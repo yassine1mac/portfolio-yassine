@@ -6,13 +6,12 @@ import useReveal from "../hooks/useReveal";
 function Highlight({ item }) {
   const ref = useReveal();
   return (
-    <div
-      ref={ref}
-      className="reveal rounded-card border p-5"
-      style={{ backgroundColor: "var(--surface)", borderColor: "var(--hairline)" }}
-    >
-      <div className="font-mono text-[11px] uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>
-        {item.title}
+    <div ref={ref} className="reveal card-neuro p-5">
+      <div className="flex items-center gap-2 mb-2">
+        <span aria-hidden className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: "var(--electric)" }} />
+        <div className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--electric-bright)" }}>
+          {item.title}
+        </div>
       </div>
       <p className="text-sm leading-relaxed" style={{ color: "var(--fg-muted)" }}>
         {item.description}
@@ -37,22 +36,38 @@ export default function AboutMe({ language = "en" }) {
           description={t.description}
         />
 
-        <div className="grid gap-12 md:grid-cols-[1fr_1.5fr] items-start mb-14">
-          {/* Portrait */}
-          <div className="max-w-sm">
+        <div className="grid gap-12 md:grid-cols-[1fr_1.6fr] items-start mb-14">
+          {/* Portrait with aura */}
+          <div className="relative max-w-sm">
             <div
-              className="relative rounded-card overflow-hidden border"
-              style={{ borderColor: "var(--hairline-strong)" }}
+              aria-hidden
+              className="absolute -inset-6 rounded-card opacity-50 blur-2xl"
+              style={{
+                background: "radial-gradient(circle, rgba(46,108,255,0.25), rgba(34,211,238,0.18), transparent 70%)"
+              }}
+            />
+            <div
+              className="relative rounded-card overflow-hidden"
+              style={{ border: "1px solid var(--hairline-strong)" }}
             >
               <img
                 src={`${import.meta.env.BASE_URL}profile-yassine.jpg`}
                 alt="Yassine Chmirrou"
                 loading="lazy"
-                className="w-full h-auto grayscale"
+                className="w-full h-auto"
+                style={{ filter: "contrast(1.05) saturate(0.9)" }}
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(46,108,255,0.08), transparent 40%, transparent 60%, rgba(34,211,238,0.08))"
+                }}
               />
             </div>
             <div className="mt-4 font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--fg-muted)" }}>
-              Yassine Chmirrou · Agadir · Morocco
+              <span style={{ color: "var(--electric)" }}>◉</span> Yassine Chmirrou · Nancy / Agadir
             </div>
           </div>
 
@@ -75,15 +90,15 @@ export default function AboutMe({ language = "en" }) {
             </p>
             <p>
               {t.p4_prefix}
-              <span style={{ color: "var(--fg)" }}>{t.p4_bold}</span>
+              <span className="font-semibold" style={{ color: "var(--cyber)" }}>{t.p4_bold}</span>
               {t.p4_middle}
-              <span className="font-semibold" style={{ color: "var(--accent)" }}>{t.p4_bold2}</span>
+              <span className="font-semibold" style={{ color: "var(--electric-bright)" }}>{t.p4_bold2}</span>
               {t.p4_end}
             </p>
 
             <blockquote
-              className="mt-6 pl-4 italic font-display text-lg"
-              style={{ borderLeft: "2px solid var(--accent)", color: "var(--fg)" }}
+              className="mt-6 pl-5 font-display text-lg md:text-xl italic"
+              style={{ borderLeft: "2px solid var(--electric)", color: "var(--fg)" }}
             >
               {t.quote}
             </blockquote>

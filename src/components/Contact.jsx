@@ -2,8 +2,6 @@ import React, { useState } from "react";
 import translations from "../translations";
 import useReveal from "../hooks/useReveal";
 
-// Section brand: navy background always (light + dark). Moment of contrast
-// at the end of the reading flow.
 export default function Contact({ language = "en" }) {
   const t = translations[language].contact;
   const ref = useReveal();
@@ -50,9 +48,9 @@ export default function Contact({ language = "en" }) {
   };
 
   const fieldClass =
-    "w-full px-4 py-3 rounded-chip font-sans text-sm text-white placeholder-white/40 focus:outline-none";
+    "w-full px-4 py-3 rounded-chip font-sans text-sm text-white placeholder-white/40 focus:outline-none focus:border-electric-bright transition-colors";
   const fieldStyle = {
-    backgroundColor: "rgba(255,255,255,0.05)",
+    backgroundColor: "rgba(255,255,255,0.04)",
     border: "1px solid rgba(255,255,255,0.12)"
   };
   const fieldErrorStyle = { ...fieldStyle, borderColor: "#F87171" };
@@ -60,22 +58,43 @@ export default function Contact({ language = "en" }) {
   return (
     <section
       id="contact"
-      className="relative w-full px-6 py-24 md:py-32 text-white"
-      style={{ backgroundColor: "var(--navy)" }}
+      className="relative w-full px-6 py-28 md:py-36 text-white overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(180deg, var(--void) 0%, #081128 50%, var(--void) 100%)"
+      }}
     >
-      <div ref={ref} className="reveal max-w-6xl mx-auto">
-        <div className="eyebrow mb-6" style={{ color: "var(--accent-bright)" }}>
+      {/* Ambient glow */}
+      <div aria-hidden className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute top-1/3 left-1/4 w-[600px] h-[600px] rounded-full"
+          style={{
+            background: "radial-gradient(circle, rgba(46,108,255,0.18), transparent 60%)",
+            filter: "blur(60px)"
+          }}
+        />
+        <div
+          className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full"
+          style={{
+            background: "radial-gradient(circle, rgba(34,211,238,0.12), transparent 60%)",
+            filter: "blur(50px)"
+          }}
+        />
+        <div className="grid-overlay" />
+      </div>
+
+      <div ref={ref} className="reveal relative max-w-6xl mx-auto">
+        <div className="eyebrow mb-6" style={{ color: "var(--electric-glow)" }}>
           [ {t.eyebrow} ]
         </div>
-        <h2 className="h-hero max-w-4xl" style={{ color: "#FFFFFF" }}>
-          {t.title}
+        <h2 className="h-hero max-w-4xl">
+          <span className="gradient-text-mono">{t.title}</span>
         </h2>
         <p className="mt-6 max-w-2xl text-base md:text-lg" style={{ color: "rgba(255,255,255,0.7)" }}>
           {t.description}
         </p>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-          {/* Left: contact channels */}
           <div className="space-y-8">
             <div>
               <div className="font-mono text-[11px] uppercase tracking-widest mb-2" style={{ color: "rgba(255,255,255,0.5)" }}>
@@ -117,7 +136,7 @@ export default function Contact({ language = "en" }) {
                 href="https://github.com/YassineChmirrou"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-chip border font-mono text-xs uppercase tracking-widest transition-colors"
+                className="px-5 py-2.5 rounded-pill border font-mono text-xs uppercase tracking-widest transition-colors hover:border-white"
                 style={{ borderColor: "rgba(255,255,255,0.2)", color: "#FFFFFF" }}
               >
                 GitHub ↗
@@ -126,7 +145,7 @@ export default function Contact({ language = "en" }) {
                 href="https://linkedin.com/in/yassinechmirrou"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-chip border font-mono text-xs uppercase tracking-widest transition-colors"
+                className="px-5 py-2.5 rounded-pill border font-mono text-xs uppercase tracking-widest transition-colors hover:border-white"
                 style={{ borderColor: "rgba(255,255,255,0.2)", color: "#FFFFFF" }}
               >
                 LinkedIn ↗
@@ -135,16 +154,14 @@ export default function Contact({ language = "en" }) {
                 href={`${import.meta.env.BASE_URL}cv.pdf`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-chip font-mono text-xs uppercase tracking-widest"
-                style={{ backgroundColor: "var(--accent)", color: "#FFFFFF" }}
+                className="btn-electric"
               >
-                {language === "fr" ? "CV ↓" : "CV ↓"}
+                CV ↓
               </a>
             </div>
           </div>
 
-          {/* Right: form */}
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="space-y-4 glass-strong rounded-card p-6 md:p-8" noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="block font-mono text-[11px] uppercase tracking-widest mb-2" style={{ color: "rgba(255,255,255,0.6)" }}>
@@ -221,14 +238,14 @@ export default function Contact({ language = "en" }) {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="w-full sm:w-auto px-6 py-3 rounded-chip font-medium text-sm transition-colors disabled:opacity-50"
-              style={{ backgroundColor: "var(--accent)", color: "#FFFFFF" }}
+              className="btn-electric disabled:opacity-50"
             >
               {status === "sending" ? t.form.sending : status === "success" ? t.form.sent : t.form.send}
+              <span aria-hidden className="font-mono">→</span>
             </button>
 
             {status === "success" && (
-              <p className="font-mono text-xs uppercase tracking-widest" style={{ color: "var(--terminal)" }}>
+              <p className="font-mono text-xs uppercase tracking-widest" style={{ color: "var(--neon)" }}>
                 → {t.form.success}
               </p>
             )}

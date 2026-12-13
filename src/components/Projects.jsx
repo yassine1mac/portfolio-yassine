@@ -8,12 +8,24 @@ import useReveal from "../hooks/useReveal";
 const projectMeta = {
   agrimind: {
     monogram: "AM",
-    demo: "#", // TODO Yassine
-    code: "#", // TODO Yassine
+    demo: "#",
+    code: "#",
+    accent: "electric",
     metrics: [
       { value: "987", unit: "tables" },
       { value: "91s → 400 ms", unit: "quality control" },
       { value: "33", unit: "FastAPI endpoints" }
+    ]
+  },
+  fala7bot: {
+    monogram: "FB",
+    demo: "#",
+    code: "#",
+    accent: "cyber",
+    metrics: [
+      { value: "SAP Ariba", unit: "sourcing platform" },
+      { value: "OCP Group", unit: "industrial deployment" },
+      { value: "ML + Chatbot", unit: "RFP processing" }
     ]
   },
   sahbi: { monogram: "SB", demo: "#", code: "#" },
@@ -23,7 +35,7 @@ const projectMeta = {
   "rag-chatbot": { monogram: "RC", demo: "#", code: "#" }
 };
 
-// Render `**bold**` markers as <strong> so descriptions keep their metric emphasis.
+// Render `**bold**` markers as <strong>.
 function renderDescription(text) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
@@ -38,45 +50,36 @@ function renderDescription(text) {
   });
 }
 
-// Small hex-node motif used as a screenshot substitute in the top strip of
-// each secondary project card. Deterministic per monogram so it stays stable.
-function ProjectMark({ monogram, size = 88 }) {
-  const dots = [];
-  const cols = 8;
-  const rows = 3;
-  for (let r = 0; r < rows; r += 1) {
-    for (let c = 0; c < cols; c += 1) {
-      const offset = r % 2 === 0 ? 0 : (size / cols) / 2;
-      dots.push(
-        <circle
-          key={`${r}-${c}`}
-          cx={c * (size / cols) + (size / cols) / 2 + offset}
-          cy={r * (size / rows) + (size / rows) / 2}
-          r="1.2"
-          fill="currentColor"
-          opacity={0.35}
-        />
-      );
-    }
-  }
+function ProjectMark({ monogram }) {
   return (
     <div
       className="relative flex items-center justify-center overflow-hidden rounded-chip"
       style={{
-        height: 96,
-        backgroundColor: "var(--surface-alt)",
+        height: 110,
+        background: "linear-gradient(135deg, rgba(46,108,255,0.10) 0%, rgba(34,211,238,0.05) 100%)",
         border: "1px solid var(--hairline)"
       }}
+      aria-hidden
     >
-      <svg
-        aria-hidden
-        viewBox={`0 0 ${size * 3} ${size}`}
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 w-full h-full"
-        style={{ color: "var(--accent)" }}
-      >
-        {dots}
+      {/* Mesh grid */}
+      <svg className="absolute inset-0 w-full h-full opacity-50" viewBox="0 0 300 110" preserveAspectRatio="none">
+        <defs>
+          <pattern id={`g-${monogram}`} width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M24 0H0V24" stroke="currentColor" strokeWidth="0.4" fill="none" style={{ color: "var(--electric)" }} />
+          </pattern>
+        </defs>
+        <rect width="300" height="110" fill={`url(#g-${monogram})`} />
       </svg>
+      {/* Beam */}
+      <div
+        aria-hidden
+        className="absolute left-0 right-0 h-px"
+        style={{
+          top: "50%",
+          background: "linear-gradient(90deg, transparent, var(--electric), transparent)",
+          boxShadow: "0 0 12px rgba(46,108,255,0.6)"
+        }}
+      />
       <span
         className="relative font-mono text-2xl font-semibold tracking-widest"
         style={{ color: "var(--fg)" }}
@@ -95,26 +98,11 @@ function ProjectCard({ project, t }) {
   const hasCode = meta.code && meta.code !== "#";
 
   return (
-    <article
-      ref={ref}
-      className="reveal group flex flex-col rounded-card border p-5 transition-all duration-200"
-      style={{
-        backgroundColor: "var(--surface)",
-        borderColor: "var(--hairline)"
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = "translateY(-2px)";
-        e.currentTarget.style.borderColor = "var(--accent)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = "translateY(0)";
-        e.currentTarget.style.borderColor = "var(--hairline)";
-      }}
-    >
+    <article ref={ref} className="reveal group flex flex-col card-neuro p-5">
       <ProjectMark monogram={monogram} />
 
       <div className="mt-4 flex items-baseline justify-between gap-3">
-        <h3 className="font-display text-xl" style={{ color: "var(--fg)" }}>
+        <h3 className="font-display text-lg md:text-xl" style={{ color: "var(--fg)" }}>
           {project.title}
         </h3>
         <span className="font-mono text-[11px] uppercase tracking-widest whitespace-nowrap" style={{ color: "var(--fg-muted)" }}>
@@ -130,7 +118,7 @@ function ProjectCard({ project, t }) {
         {project.tech.slice(0, 6).map((tag, i) => (
           <span
             key={i}
-            className="font-mono text-[11px] px-2 py-0.5 rounded-chip border"
+            className="font-mono text-[11px] px-2 py-0.5 rounded-pill border"
             style={{ borderColor: "var(--hairline-strong)", color: "var(--fg-muted)" }}
           >
             {tag}
@@ -145,7 +133,7 @@ function ProjectCard({ project, t }) {
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-xs uppercase tracking-widest hover:opacity-70 transition-opacity"
-            style={{ color: "var(--accent)" }}
+            style={{ color: "var(--electric-bright)" }}
           >
             {t.liveDemo} →
           </a>
@@ -176,34 +164,40 @@ function FeaturedCard({ project, t }) {
   const meta = projectMeta[project.key] || {};
   const monogram = meta.monogram || project.title.slice(0, 2).toUpperCase();
   const metrics = meta.metrics || [];
+  const isCyber = meta.accent === "cyber";
+  const accent = isCyber ? "var(--cyber)" : "var(--electric)";
 
   return (
     <article
       ref={ref}
-      className="reveal relative rounded-card border p-6 md:p-10 mb-10 overflow-hidden"
+      className="reveal relative rounded-card p-6 md:p-10 mb-10 overflow-hidden card-neuro"
       style={{
-        backgroundColor: "var(--surface)",
-        borderColor: "var(--accent)",
-        boxShadow: "0 20px 60px -30px rgba(26,75,199,0.35)"
+        borderColor: `color-mix(in oklab, ${accent} 55%, var(--hairline-strong))`,
+        background: `linear-gradient(180deg, color-mix(in oklab, ${accent} 5%, var(--surface)) 0%, var(--surface) 100%)`,
+        boxShadow: `0 30px 60px -30px color-mix(in oklab, ${accent} 50%, transparent)`
       }}
     >
-      {/* Featured label */}
-      <div className="absolute top-6 right-6 font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-        {t.featuredBadge}
+      <div
+        aria-hidden
+        className="absolute top-0 left-0 right-0 h-px"
+        style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
+      />
+
+      <div className="absolute top-6 right-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest" style={{ color: accent }}>
+        <span aria-hidden>◆</span> {t.featuredBadge}
       </div>
 
       <div className="grid md:grid-cols-[1.4fr_1fr] gap-8 md:gap-10">
-        {/* Left: description */}
         <div>
           <div className="flex items-center gap-3 mb-4">
             <span
               className="font-mono text-sm font-semibold flex items-center justify-center rounded-chip"
               style={{
-                width: 44,
-                height: 44,
-                backgroundColor: "var(--surface-alt)",
-                color: "var(--accent)",
-                border: "1px solid var(--accent)"
+                width: 48,
+                height: 48,
+                background: `linear-gradient(135deg, color-mix(in oklab, ${accent} 20%, var(--surface-alt)), var(--surface-alt))`,
+                color: accent,
+                border: `1px solid color-mix(in oklab, ${accent} 60%, transparent)`
               }}
             >
               {monogram}
@@ -225,7 +219,7 @@ function FeaturedCard({ project, t }) {
             {project.tech.map((tag, i) => (
               <span
                 key={i}
-                className="font-mono text-[11px] px-2 py-0.5 rounded-chip border"
+                className="font-mono text-[11px] px-2 py-0.5 rounded-pill border"
                 style={{ borderColor: "var(--hairline-strong)", color: "var(--fg-muted)" }}
               >
                 {tag}
@@ -234,17 +228,16 @@ function FeaturedCard({ project, t }) {
           </div>
         </div>
 
-        {/* Right: metrics rail */}
         <div
           className="flex flex-col justify-center gap-6 md:pl-8 md:border-l"
           style={{ borderColor: "var(--hairline)" }}
         >
           {metrics.map((m, i) => (
             <div key={i}>
-              <div className="font-mono text-3xl md:text-4xl font-semibold leading-none" style={{ color: "var(--fg)" }}>
+              <div className="font-display text-2xl md:text-3xl font-semibold leading-none" style={{ color: "var(--fg)" }}>
                 {m.value}
               </div>
-              <div className="mt-2 font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--fg-muted)" }}>
+              <div className="mt-2 font-mono text-[11px] uppercase tracking-widest" style={{ color: accent }}>
                 {m.unit}
               </div>
             </div>
@@ -260,8 +253,9 @@ export default function Projects({ language = "en" }) {
   const [filter, setFilter] = useState("all");
   const [showAll, setShowAll] = useState(false);
 
-  const featured = t.items.find((p) => p.key === "agrimind");
-  const rest = t.items.filter((p) => p.key !== "agrimind");
+  const featuredKeys = ["agrimind", "fala7bot"];
+  const featured = t.items.filter((p) => featuredKeys.includes(p.key));
+  const rest = t.items.filter((p) => !featuredKeys.includes(p.key));
 
   const categoryOrder = ["all", "ai", "fullstack", "mobile", "cv"];
   const filteredRest = rest.filter(
@@ -282,10 +276,10 @@ export default function Projects({ language = "en" }) {
           description={t.description}
         />
 
-        {/* Featured — AgriMind */}
-        {featured && <FeaturedCard project={featured} t={t} />}
+        {featured.map((f) => (
+          <FeaturedCard key={f.key} project={f} t={t} />
+        ))}
 
-        {/* Filter chips */}
         <div className="flex flex-wrap gap-2 mb-8">
           {categoryOrder.map((cat) => {
             const active = filter === cat;
@@ -293,10 +287,10 @@ export default function Projects({ language = "en" }) {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className="font-mono text-[11px] uppercase tracking-widest px-3 py-1.5 rounded-chip border transition-colors"
+                className="font-mono text-[11px] uppercase tracking-widest px-3 py-1.5 rounded-pill border transition-colors"
                 style={{
-                  backgroundColor: active ? "var(--accent)" : "transparent",
-                  borderColor: active ? "var(--accent)" : "var(--hairline-strong)",
+                  backgroundColor: active ? "var(--electric)" : "transparent",
+                  borderColor: active ? "var(--electric)" : "var(--hairline-strong)",
                   color: active ? "#fff" : "var(--fg-muted)"
                 }}
               >
@@ -306,20 +300,17 @@ export default function Projects({ language = "en" }) {
           })}
         </div>
 
-        {/* Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {displayed.map((project) => (
             <ProjectCard key={project.key} project={project} t={t} />
           ))}
         </div>
 
-        {/* Show more */}
         {filteredRest.length > 6 && (
           <div className="mt-10 text-center">
             <button
               onClick={() => setShowAll((v) => !v)}
-              className="font-mono text-xs uppercase tracking-widest px-4 py-2 rounded-chip border transition-colors"
-              style={{ borderColor: "var(--hairline-strong)", color: "var(--fg)" }}
+              className="btn-ghost"
             >
               {showAll ? t.showLess : t.showAll(filteredRest.length)}
             </button>

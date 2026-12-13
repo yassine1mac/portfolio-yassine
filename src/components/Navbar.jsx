@@ -37,6 +37,8 @@ export default function Navbar({ theme, setTheme, language = "en" }) {
   const navLinks = [
     { name: t.about, href: "#about", id: "about" },
     { name: t.projects, href: "#projects", id: "projects" },
+    { name: t.robotics, href: "#robotics", id: "robotics" },
+    { name: t.experience, href: "#experience", id: "experience" },
     { name: t.skills, href: "#skills", id: "skills" },
     { name: t.contact, href: "#contact", id: "contact" }
   ];
@@ -81,22 +83,39 @@ export default function Navbar({ theme, setTheme, language = "en" }) {
   return (
     <header role="banner">
       <nav
-        className="fixed top-0 w-full z-50 backdrop-blur-md transition-colors duration-200"
+        className="fixed top-0 w-full z-50 transition-all duration-200"
         style={{
-          backgroundColor: scrolled ? "color-mix(in oklab, var(--bg) 82%, transparent)" : "color-mix(in oklab, var(--bg) 70%, transparent)",
+          backgroundColor: scrolled
+            ? "color-mix(in oklab, var(--bg) 72%, transparent)"
+            : "transparent",
+          backdropFilter: scrolled ? "blur(14px) saturate(140%)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(14px) saturate(140%)" : "none",
           borderBottom: `1px solid ${scrolled ? "var(--hairline)" : "transparent"}`
         }}
         aria-label="Main navigation"
       >
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           {/* Logo */}
           <a
             href="#hero"
-            className="font-mono text-sm tracking-widest uppercase focus:outline-none"
+            className="flex items-center gap-2 font-mono text-sm tracking-widest uppercase focus:outline-none"
             aria-label="Yassine Chmirrou — Home"
             style={{ color: "var(--fg)" }}
           >
-            YC<span style={{ color: "var(--accent)" }}>_</span>
+            <span
+              aria-hidden
+              className="inline-flex items-center justify-center w-7 h-7 rounded-chip"
+              style={{
+                background: "linear-gradient(135deg, var(--electric) 0%, var(--electric-deep) 100%)",
+                boxShadow: "0 6px 20px -6px rgba(46,108,255,0.6), inset 0 1px 0 rgba(255,255,255,0.2)",
+                color: "#FFFFFF",
+                fontWeight: 600
+              }}
+            >
+              YC
+            </span>
+            <span className="hidden sm:inline">Chmirrou</span>
+            <span style={{ color: "var(--electric)" }}>_</span>
           </a>
 
           {/* Desktop nav */}
@@ -115,10 +134,11 @@ export default function Navbar({ theme, setTheme, language = "en" }) {
                   {link.name}
                   <span
                     aria-hidden
-                    className="absolute left-3 right-3 -bottom-0.5 h-[2px] transition-opacity"
+                    className="absolute left-3 right-3 -bottom-0.5 h-[2px] transition-opacity rounded-full"
                     style={{
-                      backgroundColor: "var(--accent)",
-                      opacity: isActive ? 1 : 0
+                      background: "linear-gradient(90deg, var(--electric), var(--cyber))",
+                      opacity: isActive ? 1 : 0,
+                      boxShadow: isActive ? "0 0 10px rgba(46,108,255,0.6)" : "none"
                     }}
                   />
                 </a>
@@ -156,17 +176,13 @@ export default function Navbar({ theme, setTheme, language = "en" }) {
           <>
             <div
               className="md:hidden fixed inset-0 z-40"
-              style={{ backgroundColor: "color-mix(in oklab, var(--ink) 60%, transparent)" }}
+              style={{ backgroundColor: "color-mix(in oklab, var(--void) 70%, transparent)" }}
               onClick={() => setMenuOpen(false)}
               aria-hidden
             />
             <div
               id="mobile-menu"
-              className="md:hidden relative z-50 px-6 py-6"
-              style={{
-                backgroundColor: "var(--bg)",
-                borderTop: "1px solid var(--hairline)"
-              }}
+              className="md:hidden relative z-50 px-6 py-6 glass-strong"
               role="menu"
             >
               <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
@@ -190,7 +206,7 @@ export default function Navbar({ theme, setTheme, language = "en" }) {
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-20 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-chip"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-20 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-electric focus:text-white focus:rounded-chip"
       >
         Skip to main content
       </a>

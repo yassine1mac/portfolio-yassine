@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 
 const sections = [
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "tech", label: "Tech" },
   { id: "projects", label: "Projects" },
-  { id: "timeline", label: "Journey" },
+  { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "skills", label: "Skills" },
+  { id: "tech", label: "Stack" },
+  { id: "robotics", label: "Robotics" },
   { id: "certifications", label: "Credentials" },
   { id: "testimonials", label: "Reviews" },
   { id: "contact", label: "Contact" }
@@ -48,18 +50,21 @@ export default function SectionRail() {
               className="font-mono text-[10px] uppercase tracking-widest transition-opacity"
               style={{
                 opacity: isActive ? 1 : 0,
-                color: isActive ? "var(--accent)" : "var(--fg-muted)"
+                color: isActive ? "var(--electric-bright)" : "var(--fg-muted)"
               }}
             >
               {s.label}
             </span>
             <span
               aria-hidden
-              className="block transition-all"
+              className="block transition-all rounded-full"
               style={{
-                width: isActive ? "12px" : "6px",
+                width: isActive ? "14px" : "6px",
                 height: "6px",
-                backgroundColor: isActive ? "var(--accent)" : "var(--hairline-strong)"
+                background: isActive
+                  ? "linear-gradient(90deg, var(--electric), var(--cyber))"
+                  : "var(--hairline-strong)",
+                boxShadow: isActive ? "0 0 10px rgba(46,108,255,0.5)" : "none"
               }}
             />
           </a>

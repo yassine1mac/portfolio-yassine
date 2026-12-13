@@ -5,6 +5,20 @@ import useReveal from "../hooks/useReveal";
 
 const certifications = [
   {
+    title: "Master 2 — IA²VR",
+    provider: "Université de Lorraine · Nancy",
+    skills: ["AI", "Robotics", "ROS 2", "Reinforcement Learning", "Computer Vision"],
+    date: "2027",
+    status: "in-progress"
+  },
+  {
+    title: "State Engineer Degree — Big Data & AI",
+    provider: "ENSA Tétouan · Abdelmalek Essaâdi University",
+    skills: ["Machine Learning", "Big Data", "Cloud", "MLOps"],
+    date: "2026",
+    status: "completed"
+  },
+  {
     title: "Deep Learning Specialization",
     provider: "Coursera · DeepLearning.AI",
     skills: ["Neural Networks", "CNN", "RNN", "Transformers"],
@@ -45,13 +59,6 @@ const certifications = [
     skills: ["SageMaker", "Lambda", "S3", "EC2"],
     date: "2026",
     status: "in-progress"
-  },
-  {
-    title: "State Engineer Degree — Big Data & AI",
-    provider: "ENSA Tétouan · Abdelmalek Essaâdi University",
-    skills: ["Machine Learning", "Big Data", "Cloud", "MLOps"],
-    date: "2026",
-    status: "completed"
   }
 ];
 
@@ -61,19 +68,33 @@ function Card({ cert, t }) {
   return (
     <article
       ref={ref}
-      className="reveal rounded-card border p-5"
-      style={{ backgroundColor: "var(--surface)", borderColor: "var(--hairline)" }}
+      className="reveal card-neuro p-5 relative overflow-hidden"
+      style={{
+        borderColor: !completed
+          ? "color-mix(in oklab, var(--electric) 45%, var(--hairline-strong))"
+          : undefined
+      }}
     >
+      {!completed && (
+        <div
+          aria-hidden
+          className="absolute top-0 left-0 right-0 h-px"
+          style={{ background: "linear-gradient(90deg, transparent, var(--electric), transparent)" }}
+        />
+      )}
       <div className="flex items-baseline justify-between gap-3 mb-3">
         <span className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--fg-muted)" }}>
           {cert.date}
         </span>
         <span
-          className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-chip border"
-          style={{
-            borderColor: completed ? "var(--hairline-strong)" : "var(--accent)",
-            color: completed ? "var(--fg-muted)" : "var(--accent)"
-          }}
+          className={`font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-pill ${
+            completed ? "" : "pill-learning"
+          }`}
+          style={
+            completed
+              ? { border: "1px solid var(--hairline-strong)", color: "var(--fg-muted)" }
+              : undefined
+          }
         >
           {completed ? t.statusCompleted : t.statusInProgress}
         </span>
@@ -81,14 +102,14 @@ function Card({ cert, t }) {
       <h3 className="font-display text-lg" style={{ color: "var(--fg)" }}>
         {cert.title}
       </h3>
-      <div className="mt-1 font-mono text-xs" style={{ color: "var(--accent)" }}>
+      <div className="mt-1 font-mono text-xs" style={{ color: "var(--electric-bright)" }}>
         {cert.provider}
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {cert.skills.map((s, i) => (
           <span
             key={i}
-            className="font-mono text-[11px] px-2 py-0.5 rounded-chip border"
+            className="font-mono text-[11px] px-2 py-0.5 rounded-pill border"
             style={{ borderColor: "var(--hairline-strong)", color: "var(--fg-muted)" }}
           >
             {s}

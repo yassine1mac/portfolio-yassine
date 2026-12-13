@@ -1,6 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from "react";
 
-// Core components - load immediately
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
@@ -11,25 +10,33 @@ import ScrollProgress from "./components/ScrollProgress";
 import SectionRail from "./components/SectionRail";
 import LanguageToggle from "./components/LanguageToggle";
 
-// Lazy load other components for better performance
-const Timeline = lazy(() => import("./components/Timeline"));
-const Certifications = lazy(() => import("./components/Certifications"));
-const TechStack = lazy(() => import("./components/TechStack"));
-const Skills = lazy(() => import("./components/Skills"));
 const AboutMe = lazy(() => import("./components/AboutMe"));
+const Projects = lazy(() => import("./components/Projects"));
+const Experience = lazy(() => import("./components/Experience"));
+const Education = lazy(() => import("./components/Education"));
+const Skills = lazy(() => import("./components/Skills"));
+const TechStack = lazy(() => import("./components/TechStack"));
+const Robotics = lazy(() => import("./components/Robotics"));
+const Certifications = lazy(() => import("./components/Certifications"));
 const Testimonials = lazy(() => import("./components/Testimonials"));
 const Contact = lazy(() => import("./components/Contact"));
-const Projects = lazy(() => import("./components/Projects"));
 
 function SectionLoader() {
   return (
     <div className="flex items-center justify-center py-20" role="status" aria-label="Loading section">
-      <span className="font-mono text-sm text-slate">…</span>
+      <span className="font-mono text-sm" style={{ color: "var(--fg-muted)" }}>…</span>
     </div>
   );
 }
 
-// Read the class the anti-FOUC script set on <html>.
+function SectionDivider() {
+  return (
+    <div className="max-w-7xl mx-auto px-6">
+      <div className="section-divider" />
+    </div>
+  );
+}
+
 function readInitialTheme() {
   if (typeof document === "undefined") return "dark";
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
@@ -51,7 +58,6 @@ export default function App() {
   const [language, setLanguage] = useState(readInitialLanguage);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Short loading window; matches the LoadingScreen animation budget.
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 500);
     return () => clearTimeout(timer);
@@ -77,7 +83,7 @@ export default function App() {
       {isLoading ? (
         <LoadingScreen />
       ) : (
-        <div className="min-h-screen bg-paper text-ink dark:bg-ink dark:text-[color:var(--fg)] font-sans">
+        <div className="min-h-screen font-sans" style={{ backgroundColor: "var(--bg)", color: "var(--fg)" }}>
           <ScrollProgress />
           <SectionRail />
 
@@ -91,25 +97,49 @@ export default function App() {
               <AboutMe language={language} />
             </Suspense>
 
-            <Suspense fallback={<SectionLoader />}>
-              <Skills language={language} />
-            </Suspense>
-
-            <Suspense fallback={<SectionLoader />}>
-              <TechStack language={language} />
-            </Suspense>
+            <SectionDivider />
 
             <Suspense fallback={<SectionLoader />}>
               <Projects language={language} />
             </Suspense>
 
+            <SectionDivider />
+
             <Suspense fallback={<SectionLoader />}>
-              <Timeline language={language} />
+              <Experience language={language} />
             </Suspense>
+
+            <SectionDivider />
+
+            <Suspense fallback={<SectionLoader />}>
+              <Education language={language} />
+            </Suspense>
+
+            <SectionDivider />
+
+            <Suspense fallback={<SectionLoader />}>
+              <Skills language={language} />
+            </Suspense>
+
+            <SectionDivider />
+
+            <Suspense fallback={<SectionLoader />}>
+              <TechStack language={language} />
+            </Suspense>
+
+            <SectionDivider />
+
+            <Suspense fallback={<SectionLoader />}>
+              <Robotics language={language} />
+            </Suspense>
+
+            <SectionDivider />
 
             <Suspense fallback={<SectionLoader />}>
               <Certifications language={language} />
             </Suspense>
+
+            <SectionDivider />
 
             <Suspense fallback={<SectionLoader />}>
               <Testimonials language={language} />

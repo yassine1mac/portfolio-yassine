@@ -1,18 +1,25 @@
 // src/translations.js
+// Authentic data preserved: contacts, links, experiences, projects.
+// New positioning: AI, Big Data & Robotics Engineer.
+// Signature:   From Data to Intelligence. From Intelligence to Robotics.
 const translations = {
   en: {
     hero: {
       hello: "Hi, I'm",
       title: "Yassine Chmirrou",
-      subtitle: "Big Data & AI Engineer",
-      badge: "State Engineer · ENSA Tétouan, June 2026",
-      description: "I design and ship end-to-end AI systems: LLMs, RAG pipelines, Text-to-SQL, distributed data processing with Spark, and production-ready backends with FastAPI. Open to full-time engineering roles and freelance missions.",
-      projectsCta: "See my projects",
+      subtitle: "AI, Big Data & Robotics Engineer",
+      tagline1: "From Data to Intelligence.",
+      tagline2: "From Intelligence to Robotics.",
+      badge: "State Engineer — ENSA Tétouan · M2 IA²VR · Université de Lorraine",
+      description: "I design and ship end-to-end intelligent systems: LLMs, RAG, Text-to-SQL, distributed data pipelines with Spark — and I'm extending that intelligence into the physical world through ROS 2, Thymio and Pepper.",
+      projectsCta: "Explore projects",
+      roboticsCta: "See robotics",
       cv: "Download CV",
+      status: "Available for AI, Data & Robotics roles",
       stats: {
-        projects: "Real projects",
-        degree: "Engineer Degree",
-        stack: "Tech stack"
+        projects: "Production projects",
+        degree: "Engineering degrees",
+        stack: "Technologies"
       }
     },
     heroDemo: {
@@ -60,92 +67,178 @@ const translations = {
     },
     about: {
       eyebrow: "01 · About",
-      title: "Engineered for AI at scale",
-      description: "Big Data & AI Engineer · LLM & RAG systems · Full-stack developer — turning production data into intelligent products.",
+      title: "Engineering intelligence — from data to robotics",
+      description: "AI, Big Data & Robotics Engineer — I turn raw data into production AI systems, and I'm bringing that intelligence into embodied systems through ROS 2 and autonomous platforms.",
       p1_prefix: "I'm a ",
       p1_role: "State Engineer",
       p1_middle: " in ",
-      p1_field: "Data Science, Big Data, and Artificial Intelligence",
-      p1_suffix: " from ENSA Tétouan, Morocco — ",
-      p1_class: "graduated June 2026",
-      p1_end: ".",
-      p2: "My work covers the entire AI lifecycle: from LLM fine-tuning (LoRA/PEFT) and RAG architectures (FAISS, BM25, RRF) to distributed data processing with Apache Spark, FastAPI backends, and modern React frontends. I ship production systems, not notebooks.",
+      p1_field: "Data Science, Big Data & Artificial Intelligence",
+      p1_suffix: " from ENSA Tétouan (Morocco), currently pursuing a ",
+      p1_class: "Master's degree (M2) in IA²VR — Intelligence Artificielle, Autonomie, Apprentissage & Vision Réactive",
+      p1_end: " at Université de Lorraine, France.",
+      p2: "My work covers the entire AI lifecycle — from LLM fine-tuning (LoRA/PEFT) and hybrid RAG architectures (FAISS + BM25 + RRF) to distributed data processing with Apache Spark, FastAPI backends and React frontends. I ship production systems, not notebooks.",
       p3_prefix: "As ",
       p3_role: "Vice President of the AI Geeks Club",
-      p3_suffix: " at ENSA Tétouan (2024–2026), I led technical workshops, organized hackathons, and mentored students in machine learning and software engineering.",
-      p4_prefix: "I'm passionate about building ",
-      p4_bold: "scalable AI solutions",
-      p4_middle: " that solve real business problems — from Text-to-SQL over 987 production tables to a Darija voice assistant serving 40M Moroccan speakers. Currently open to ",
+      p3_suffix: " at ENSA Tétouan (2024–2026), I led technical workshops, organized hackathons and mentored students in machine learning and software engineering.",
+      p4_prefix: "Today I'm extending that work into ",
+      p4_bold: "robotics and autonomous systems",
+      p4_middle: " — ROS 2, Thymio, Pepper, planning and control — to build intelligent agents that act in the real world. Open to ",
       p4_bold2: "engineering roles and freelance missions",
-      p4_end: " in AI, ML, and Data Engineering.",
-      quote: "Turning data into intelligence, and intelligence into action.",
+      p4_end: " in AI, Data and Robotics.",
+      quote: "From Data to Intelligence. From Intelligence to Robotics.",
       highlights: [
         {
           title: "LLMs & RAG",
-          description: "Fine-tuning (LoRA/PEFT), Text-to-SQL, retrieval pipelines with FAISS + BM25 + RRF"
+          description: "Fine-tuning (LoRA/PEFT), Text-to-SQL, hybrid retrieval (FAISS + BM25 + RRF)"
         },
         {
           title: "Big Data Engineering",
           description: "Scalable pipelines with Apache Spark, SQL Server at production scale, MLflow tracking"
         },
         {
-          title: "Full-Stack Development",
-          description: "FastAPI, Django, React, React Native (Expo), Node.js — from API to mobile"
+          title: "Robotics & Autonomy",
+          description: "ROS 2, Thymio, Pepper, planning & control — intelligence embodied"
         },
         {
-          title: "Delivered to Clients",
-          description: "Live systems in agriculture, hospitality, and maritime tourism — not tutorials"
+          title: "Full-Stack Delivery",
+          description: "FastAPI, Django, React, React Native — from API to mobile, shipped to real clients"
+        }
+      ]
+    },
+    experience: {
+      eyebrow: "03 · Experience",
+      title: "Engineered in production",
+      description: "Real missions delivered inside enterprises — AgriData, OCP Group, freelance clients.",
+      current: "Current",
+      items: [
+        {
+          role: "AI Engineer Intern — End-of-Studies Project (PFE)",
+          company: "AgriData Consulting",
+          location: "Agadir, Morocco",
+          date: "Feb – Jun 2026",
+          highlights: [
+            "Designed AgriMind: on-premise Text-to-SQL platform over a production SQL Server of ~987 tables.",
+            "Deployed Qwen2.5-Coder 32B (Ollama/GPU) with a LoRA-fine-tuned Phi-3-mini fallback.",
+            "Built hybrid RAG (FAISS + BM25 + Reciprocal Rank Fusion) to ground the LLM in the schema.",
+            "Shipped FastAPI backend (~33 endpoints) + React UI; optimized one Spark quality check from 91s → 400ms."
+          ],
+          tech: ["LLMs", "Text-to-SQL", "LoRA", "Spark", "FastAPI", "React"]
+        },
+        {
+          role: "Data Science Intern — Applied Project (PFA)",
+          company: "OCP Group",
+          location: "Khouribga, Morocco",
+          date: "Jul – Sep 2025",
+          highlights: [
+            "Built Fala7Bot: internal assistant and ML tooling for the Sourcing team on SAP Ariba.",
+            "Engineered features and trained an ML model to predict RFP processing time, improving SLA tracking.",
+            "Prepared large-scale procurement data pipelines across SAP data sources."
+          ],
+          tech: ["Python", "ML", "SAP Ariba", "Chatbot", "Data Engineering"]
+        },
+        {
+          role: "Freelance Developer — Web & AI",
+          company: "Independent",
+          location: "Morocco",
+          date: "2025 – Present",
+          highlights: [
+            "Delivered an internal management platform for a maritime-tourism fleet in Agadir (Next.js, Prisma, NextAuth).",
+            "Shipped VOLTA loyalty platform (React Native + Node.js + Twilio SMS OTP) — running in production.",
+            "End-to-end: product scoping, design, API, deployment on Railway."
+          ],
+          tech: ["Next.js", "Node.js", "React Native", "PostgreSQL", "Prisma"]
+        },
+        {
+          role: "Data Analyst Intern",
+          company: "Transparence Informatique",
+          location: "Agadir, Morocco",
+          date: "Aug – Sep 2024",
+          highlights: [
+            "Built interactive Power BI / Excel dashboards for internal reporting.",
+            "Consolidated multi-source data and automated recurring KPI workflows."
+          ],
+          tech: ["Power BI", "Excel", "SQL"]
+        }
+      ]
+    },
+    education: {
+      eyebrow: "04 · Education",
+      title: "Trained for AI and autonomy",
+      description: "Two engineering tracks: Big Data & AI in Morocco, then advanced AI & autonomous systems in France.",
+      current: "In progress",
+      items: [
+        {
+          degree: "Master 2 — IA²VR",
+          field: "Intelligence Artificielle, Autonomie, Apprentissage & Vision Réactive",
+          school: "Université de Lorraine",
+          location: "Nancy, France",
+          date: "2026 – 2027",
+          current: true,
+          description: "Advanced training in AI, robotics, reinforcement learning, computer vision and autonomous systems. Hands-on robotics with ROS 2, Thymio and Pepper.",
+          skills: ["ROS 2", "Reinforcement Learning", "Computer Vision", "Planning & Control", "Autonomous Systems"]
+        },
+        {
+          degree: "State Engineer Degree (Diplôme d'Ingénieur d'État)",
+          field: "Data Science, Big Data & Artificial Intelligence",
+          school: "ENSA Tétouan — Abdelmalek Essaâdi University",
+          location: "Tétouan, Morocco",
+          date: "2020 – 2026",
+          current: false,
+          description: "5-year engineering program covering machine learning, deep learning, distributed systems, cloud and MLOps. Vice-President of the AI Geeks Club (2024–2026): workshops, hackathons, student mentoring.",
+          skills: ["Machine Learning", "Deep Learning", "Big Data", "MLOps", "Cloud"]
         }
       ]
     },
     skills: {
-      eyebrow: "02 · Skills",
+      eyebrow: "05 · Skills",
       title: "Technical expertise",
-      description: "Engineering-grade proficiency across the full AI/ML lifecycle — from LLM fine-tuning to production data pipelines.",
+      description: "Full-stack AI engineering — from LLM fine-tuning to production data pipelines and embodied agents.",
+      masteredLabel: "Mastered",
+      learningLabel: "Currently learning",
       categories: [
         {
           category: "AI & LLMs",
           skills: [
-            { name: "LLMs, RAG (FAISS, BM25, RRF)", level: 90 },
-            { name: "Fine-tuning LoRA / PEFT", level: 85 },
-            { name: "Text-to-SQL, NLP, Prompt Engineering", level: 88 },
-            { name: "Ollama, Hugging Face, LangChain", level: 82 }
+            "LLMs, RAG (FAISS, BM25, RRF)",
+            "Fine-tuning LoRA / PEFT",
+            "Text-to-SQL, NLP, Prompt Engineering",
+            "Ollama, Hugging Face, LangChain"
           ]
         },
         {
           category: "Data & Machine Learning",
           skills: [
-            { name: "Python, SQL", level: 95 },
-            { name: "Apache Spark", level: 82 },
-            { name: "scikit-learn, MLflow", level: 85 },
-            { name: "Power BI, Data Analysis", level: 80 }
+            "Python, SQL",
+            "Apache Spark",
+            "scikit-learn, MLflow",
+            "Power BI, Data Analysis"
           ]
         },
         {
           category: "Full-Stack & Ops",
           skills: [
-            { name: "FastAPI, Django, Node.js", level: 88 },
-            { name: "React, React Native (Expo)", level: 85 },
-            { name: "Docker, Linux, Git/GitHub", level: 87 },
-            { name: "AWS, Vercel, Railway", level: 75 }
+            "FastAPI, Django, Node.js",
+            "React, React Native (Expo)",
+            "Docker, Linux, Git/GitHub",
+            "AWS, Vercel, Railway"
           ]
         }
       ]
     },
     techStack: {
-      eyebrow: "03 · Tech Stack",
+      eyebrow: "06 · Tech Stack",
       title: "Tools of the trade",
-      description: "The languages, frameworks, and platforms I use to ship AI systems in production."
+      description: "The languages, frameworks and platforms I use to ship intelligent systems in production."
     },
     projects: {
-      eyebrow: "04 · Projects",
-      title: "Selected engineering work",
-      description: "Real projects delivered for enterprises and clients — LLM systems, mobile apps, and full-stack platforms shipped to production.",
+      eyebrow: "02 · Featured work",
+      title: "Selected engineering projects",
+      description: "Real projects delivered to enterprises and clients — LLM systems, chatbots, mobile apps and full-stack platforms shipped to production.",
       featuredBadge: "Featured",
       liveDemo: "Live Demo",
       viewCode: "View Code",
-      showAll: (n) => `View All ${n} Projects`,
-      showLess: "Show Less",
+      showAll: (n) => `View all ${n} projects`,
+      showLess: "Show less",
       categories: {
         all: "All",
         ai: "AI & LLMs",
@@ -164,11 +257,20 @@ const translations = {
           featured: true
         },
         {
+          key: "fala7bot",
+          title: "Fala7Bot — OCP Sourcing Assistant",
+          category: "ai",
+          categoryLabel: "AI & LLMs",
+          description: "Internal assistant and ML tooling built during my PFA at **OCP Group** for the SAP Ariba Sourcing team. Combines a chatbot interface with an ML model that predicts the processing time of RFPs, improving SLA tracking and procurement visibility. Industrial-scale data preparation across SAP sources.",
+          tech: ["Chatbot", "ML", "SAP Ariba", "Python", "Data Engineering"],
+          featured: true
+        },
+        {
           key: "sahbi",
           title: "SAHBI — Darija Voice Assistant",
           category: "ai",
           categoryLabel: "AI & LLMs",
-          description: "Speech-recognition assistant for Moroccan Arabic (Darija — **~40M speakers**), built by fine-tuning **OpenAI Whisper** with **LoRA/PEFT** on three Darija datasets (DODa, Moroccan-Darija-Wiki-Audio, darija-stt-mix). Training pipeline on Google Colab, evaluation on held-out audio.",
+          description: "Speech-recognition assistant for Moroccan Arabic (Darija — **~40M speakers**), built by fine-tuning **OpenAI Whisper** with **LoRA/PEFT** on three Darija datasets (DODa, Moroccan-Darija-Wiki-Audio, darija-stt-mix). Training on Google Colab, evaluation on held-out audio.",
           tech: ["ASR", "Whisper", "LoRA", "PEFT", "Hugging Face"],
           featured: true
         },
@@ -177,9 +279,9 @@ const translations = {
           title: "VOLTA — Merchant Loyalty Platform",
           category: "mobile",
           categoryLabel: "Mobile",
-          description: "Loyalty platform delivered to a real client: mobile app in **React Native (Expo)** + REST API in **Node.js/Express/PostgreSQL** deployed on Railway. Features SMS OTP via **Twilio**, rotating **QR codes**, and daily PIN codes for stamp validation. Shipped and running in production.",
+          description: "Loyalty platform delivered to a real client: mobile app in **React Native (Expo)** + REST API in **Node.js/Express/PostgreSQL** deployed on Railway. Features SMS OTP via **Twilio**, rotating **QR codes** and daily PIN codes for stamp validation. Shipped and running in production.",
           tech: ["React Native", "Node.js", "PostgreSQL", "Twilio", "Railway"],
-          featured: true
+          featured: false
         },
         {
           key: "reviewsense",
@@ -210,83 +312,101 @@ const translations = {
         }
       ]
     },
-    timeline: {
-      eyebrow: "05 · Journey",
-      title: "My path to becoming an engineer",
-      description: "From engineering studies to shipping production AI — the milestones that shaped my work.",
-      quote: "The best way to predict the future is to engineer it.",
-      items: [
+    robotics: {
+      eyebrow: "07 · Robotics & Autonomous Systems",
+      title: "Intelligence, embodied",
+      description: "At Université de Lorraine (M2 IA²VR), I'm extending my AI work into the physical world — autonomous navigation, planning, perception and human-robot interaction with ROS 2, Thymio and Pepper.",
+      signature: "From Data to Intelligence. From Intelligence to Robotics.",
+      areasTitle: "Focus areas",
+      platformsTitle: "Robotic platforms",
+      statusMastered: "Core AI/Data — Mastered",
+      statusLearning: "Robotics — Currently learning (M2 IA²VR)",
+      galleryTitle: "Lab visuals",
+      galleryHint: "Images and videos from lab sessions and personal robotics projects — updated as the M2 progresses.",
+      addMedia: "Media coming soon",
+      areas: [
         {
-          title: "AgriData Consulting — End-of-Studies Internship (PFE)",
-          subtitle: "AI Engineer Intern · Agadir, Morocco",
-          date: "Feb – Jun 2026",
-          description: "Designed and built AgriMind: an on-premise Text-to-SQL and anomaly-detection platform over a ~987-table SQL Server. Deployed Qwen2.5-Coder 32B with a LoRA-fine-tuned Phi-3-mini fallback; hybrid RAG (FAISS + BM25 + RRF). Delivered a FastAPI backend (~33 endpoints) and React UI, plus 19 Spark-based data-quality controls."
+          name: "ROS 2 & middleware",
+          description: "Node architecture, topics, services, lifecycle nodes, DDS communication."
         },
         {
-          title: "OCP Group — Applied Project Internship (PFA)",
-          subtitle: "Data Science Intern · Khouribga, Morocco",
-          date: "Jul – Sep 2025",
-          description: "Built an ML model to predict the processing time of RFPs on SAP Ariba Sourcing. Prepared large-scale procurement data, engineered features, and improved SLA tracking for the sourcing team."
+          name: "Motion planning & control",
+          description: "Path planning, obstacle avoidance, closed-loop control for mobile platforms."
         },
         {
-          title: "Freelance Developer — Web & AI",
-          subtitle: "Independent · Morocco",
-          date: "2025 – Present",
-          description: "Delivered an internal management platform for a maritime-tourism fleet in Agadir (Next.js, Prisma, NextAuth): bookings, operations, and reporting. Also shipping the VOLTA loyalty platform (React Native + Node.js) for a merchant client."
+          name: "Perception & Computer Vision",
+          description: "Sensor fusion, object detection, environment mapping — building on my CV work (YOLO, MediaPipe, OpenCV)."
         },
         {
-          title: "Transparence Informatique — Internship",
-          subtitle: "Data Analyst Intern · Agadir, Morocco",
-          date: "Aug – Sep 2024",
-          description: "Built interactive Power BI / Excel dashboards, consolidated multi-source data, and automated recurring KPI reporting workflows."
+          name: "Human-Robot Interaction",
+          description: "Dialogue, gesture and multimodal interaction on humanoid platforms (Pepper)."
         },
         {
-          title: "ENSA Tétouan — State Engineer Degree",
-          subtitle: "Data Science, Big Data & AI · Vice President, AI Geeks Club",
-          date: "2020 – 2026",
-          description: "5-year State Engineer program (Diplôme d'Ingénieur d'État) in Data Science, Big Data & AI at Abdelmalek Essaâdi University. Coursework in machine learning, deep learning, distributed systems, cloud, and MLOps. Vice President of the AI Geeks Club (2024–2026): led workshops, hackathons, and student mentoring. Graduated June 2026."
+          name: "Reinforcement Learning",
+          description: "Policy learning for autonomous agents, simulation-to-reality transfer."
+        },
+        {
+          name: "Embodied AI",
+          description: "Bringing LLMs and RAG into physical agents — grounding language in sensorimotor loops."
+        }
+      ],
+      platforms: [
+        {
+          name: "Thymio II",
+          description: "Educational mobile robot — ROS 2 integration, sensing, autonomous navigation.",
+          status: "learning"
+        },
+        {
+          name: "Pepper",
+          description: "Humanoid social robot — speech, perception and multimodal HRI.",
+          status: "learning"
+        },
+        {
+          name: "ROS 2 (Humble / Jazzy)",
+          description: "Robotics middleware — nodes, actions, Nav2, simulation with Gazebo.",
+          status: "learning"
         }
       ]
     },
     certifications: {
-      eyebrow: "06 · Credentials",
-      title: "Certifications & degree",
-      description: "Formal recognition of the skills I bring to production AI systems.",
+      eyebrow: "08 · Credentials",
+      title: "Certifications & degrees",
+      description: "Formal recognition of the skills I bring to production AI and robotics systems.",
       statusCompleted: "Completed",
       statusInProgress: "In Progress"
     },
     testimonials: {
-      eyebrow: "07 · Recommendations",
+      eyebrow: "09 · Recommendations",
       title: "What people say",
-      description: "Feedback from mentors, colleagues, and clients I've worked with.",
+      description: "Feedback from mentors, colleagues and clients I've worked with.",
       cta: "Want to work together or leave a recommendation?",
-      ctaButton: "Get In Touch"
+      ctaButton: "Get in touch"
     },
     contact: {
-      eyebrow: "08 · Contact",
-      title: "Let's build something together",
-      description: "Open to full-time AI/Data engineering roles and freelance missions — LLM systems, data platforms, and full-stack applications.",
-      infoTitle: "Contact Information",
-      infoIntro: "Let's discuss your next big idea or just say hello!",
+      eyebrow: "10 · Contact",
+      title: "Let's build intelligent systems together",
+      description: "Open to full-time AI, Data and Robotics engineering roles and freelance missions — LLM systems, data platforms, autonomous agents and full-stack applications.",
+      infoTitle: "Contact information",
+      infoIntro: "Let's discuss your next big idea, or just say hello.",
       email: "Email",
       whatsapp: "WhatsApp",
       location: "Location",
-      locationValue: "Agadir / Tétouan, Morocco",
+      locationValue: "Nancy, France · Agadir, Morocco",
       followMe: "Follow me on",
-      quickResponseTitle: "Quick Response",
+      quickResponseTitle: "Quick response",
       quickResponseBody: "I typically respond within 24 hours. For urgent matters, please reach out via WhatsApp.",
       form: {
-        name: "Your Name",
-        email: "Email Address",
+        name: "Your name",
+        email: "Email address",
         subject: "Subject",
         message: "Message",
         namePlaceholder: "John Doe",
         emailPlaceholder: "john@example.com",
-        subjectPlaceholder: "Project Collaboration",
+        subjectPlaceholder: "Project collaboration",
         messagePlaceholder: "Tell me about your project...",
-        send: "Send Message",
+        send: "Send message",
         sending: "Sending...",
-        sent: "Message Sent!",
+        sent: "Message sent!",
         success: "Thank you! I'll get back to you soon.",
         error: "Something went wrong. Please try again or contact me directly.",
         errors: {
@@ -300,11 +420,12 @@ const translations = {
       }
     },
     footer: {
-      tagline: "Big Data & AI Engineer — LLM systems, data platforms, and full-stack applications shipped to production.",
-      quote: "\"The best way to predict the future is to invent it.\" — Alan Kay",
+      tagline: "AI, Big Data & Robotics Engineer — intelligent systems from data to autonomous agents.",
+      quote: "\"From Data to Intelligence. From Intelligence to Robotics.\"",
       nav: {
         about: "About",
         projects: "Projects",
+        robotics: "Robotics",
         skills: "Skills",
         contact: "Contact"
       }
@@ -312,6 +433,8 @@ const translations = {
     navbar: {
       about: "About",
       projects: "Projects",
+      robotics: "Robotics",
+      experience: "Experience",
       skills: "Skills",
       contact: "Contact"
     }
@@ -320,15 +443,19 @@ const translations = {
     hero: {
       hello: "Salut, je suis",
       title: "Yassine Chmirrou",
-      subtitle: "Ingénieur d'État en Big Data & IA",
-      badge: "Ingénieur d'État · ENSA Tétouan, juin 2026",
-      description: "Je conçois et livre des systèmes d'IA de bout en bout : LLMs, pipelines RAG, Text-to-SQL, traitement distribué avec Spark, backends FastAPI en production. Ouvert aux postes en CDI et aux missions freelance.",
-      projectsCta: "Voir mes projets",
+      subtitle: "Ingénieur IA, Big Data & Robotique",
+      tagline1: "Des données à l'intelligence.",
+      tagline2: "De l'intelligence à la robotique.",
+      badge: "Ingénieur d'État — ENSA Tétouan · M2 IA²VR · Université de Lorraine",
+      description: "Je conçois et livre des systèmes intelligents de bout en bout : LLMs, RAG, Text-to-SQL, pipelines Spark — et j'étends cette intelligence au monde physique avec ROS 2, Thymio et Pepper.",
+      projectsCta: "Voir les projets",
+      roboticsCta: "Voir la robotique",
       cv: "Télécharger mon CV",
+      status: "Disponible pour des missions IA, Data & Robotique",
       stats: {
-        projects: "Projets réels",
-        degree: "Diplôme d'ingénieur",
-        stack: "Stack technique"
+        projects: "Projets en production",
+        degree: "Diplômes d'ingénieur",
+        stack: "Technologies"
       }
     },
     heroDemo: {
@@ -376,87 +503,173 @@ const translations = {
     },
     about: {
       eyebrow: "01 · À propos",
-      title: "Conçu pour l'IA à grande échelle",
-      description: "Ingénieur Big Data & IA · Systèmes LLM et RAG · Développeur full-stack — je transforme les données de production en produits intelligents.",
+      title: "De la donnée à la robotique",
+      description: "Ingénieur IA, Big Data & Robotique — je transforme la donnée brute en systèmes d'IA en production, et j'étends cette intelligence à la robotique via ROS 2 et les plateformes autonomes.",
       p1_prefix: "Je suis ",
       p1_role: "Ingénieur d'État",
       p1_middle: " en ",
-      p1_field: "Sciences des Données, Big Data et Intelligence Artificielle",
-      p1_suffix: " de l'ENSA Tétouan, Maroc — ",
-      p1_class: "diplômé en juin 2026",
-      p1_end: ".",
-      p2: "Mon travail couvre tout le cycle de vie de l'IA : du fine-tuning de LLMs (LoRA/PEFT) et des architectures RAG (FAISS, BM25, RRF) au traitement distribué avec Apache Spark, aux backends FastAPI et aux frontends React modernes. Je livre des systèmes en production, pas des notebooks.",
+      p1_field: "Sciences des Données, Big Data & Intelligence Artificielle",
+      p1_suffix: " de l'ENSA Tétouan (Maroc), actuellement en ",
+      p1_class: "Master 2 IA²VR — Intelligence Artificielle, Autonomie, Apprentissage & Vision Réactive",
+      p1_end: " à l'Université de Lorraine, France.",
+      p2: "Mon travail couvre tout le cycle de vie de l'IA : du fine-tuning de LLMs (LoRA/PEFT) et des architectures RAG hybrides (FAISS + BM25 + RRF) au traitement distribué avec Apache Spark, backends FastAPI et frontends React modernes. Je livre des systèmes en production, pas des notebooks.",
       p3_prefix: "En tant que ",
       p3_role: "Vice-Président du club AI Geeks",
       p3_suffix: " à l'ENSA Tétouan (2024–2026), j'ai animé des ateliers techniques, organisé des hackathons et encadré des étudiants en machine learning et génie logiciel.",
-      p4_prefix: "Ma passion : construire des ",
-      p4_bold: "solutions IA scalables",
-      p4_middle: " qui répondent à de vrais besoins métier — du Text-to-SQL sur 987 tables de production à un assistant vocal en Darija pour 40M de Marocains. Actuellement ouvert aux ",
+      p4_prefix: "Aujourd'hui, j'étends ce travail à la ",
+      p4_bold: "robotique et aux systèmes autonomes",
+      p4_middle: " — ROS 2, Thymio, Pepper, planification et contrôle — pour construire des agents intelligents qui agissent dans le monde réel. Ouvert aux ",
       p4_bold2: "postes d'ingénieur et missions freelance",
-      p4_end: " en IA, ML et Data Engineering.",
-      quote: "Transformer les données en intelligence, et l'intelligence en action.",
+      p4_end: " en IA, Data et Robotique.",
+      quote: "Des données à l'intelligence. De l'intelligence à la robotique.",
       highlights: [
         {
           title: "LLMs & RAG",
-          description: "Fine-tuning (LoRA/PEFT), Text-to-SQL, pipelines de récupération FAISS + BM25 + RRF"
+          description: "Fine-tuning (LoRA/PEFT), Text-to-SQL, recherche hybride (FAISS + BM25 + RRF)"
         },
         {
           title: "Ingénierie Big Data",
           description: "Pipelines scalables avec Apache Spark, SQL Server à l'échelle production, suivi MLflow"
         },
         {
-          title: "Développement full-stack",
-          description: "FastAPI, Django, React, React Native (Expo), Node.js — de l'API au mobile"
+          title: "Robotique & Autonomie",
+          description: "ROS 2, Thymio, Pepper, planification & contrôle — l'intelligence incarnée"
         },
         {
-          title: "Livré à des clients",
-          description: "Systèmes en production dans l'agriculture, l'hôtellerie et le tourisme maritime — pas des tutos"
+          title: "Livraison full-stack",
+          description: "FastAPI, Django, React, React Native — de l'API au mobile, livré à de vrais clients"
+        }
+      ]
+    },
+    experience: {
+      eyebrow: "03 · Expérience",
+      title: "Forgé en production",
+      description: "Vraies missions livrées en entreprise — AgriData, Groupe OCP, clients freelance.",
+      current: "En cours",
+      items: [
+        {
+          role: "Stagiaire Ingénieur IA — Projet de fin d'études (PFE)",
+          company: "AgriData Consulting",
+          location: "Agadir, Maroc",
+          date: "Fév – Juin 2026",
+          highlights: [
+            "Conception d'AgriMind : plateforme on-premise Text-to-SQL sur un SQL Server de ~987 tables en production.",
+            "Déploiement de Qwen2.5-Coder 32B (Ollama/GPU) avec un fallback Phi-3-mini fine-tuné en LoRA.",
+            "Construction d'un RAG hybride (FAISS + BM25 + Reciprocal Rank Fusion) pour ancrer le LLM dans le schéma.",
+            "Backend FastAPI (~33 endpoints) + UI React ; optimisation d'un contrôle qualité Spark de 91 s → 400 ms."
+          ],
+          tech: ["LLMs", "Text-to-SQL", "LoRA", "Spark", "FastAPI", "React"]
+        },
+        {
+          role: "Stagiaire Data Science — Projet d'application (PFA)",
+          company: "Groupe OCP",
+          location: "Khouribga, Maroc",
+          date: "Juil – Sept 2025",
+          highlights: [
+            "Développement de Fala7Bot : assistant interne et outillage ML pour l'équipe Sourcing sur SAP Ariba.",
+            "Feature engineering et entraînement d'un modèle ML de prédiction des délais RFP, amélioration du suivi SLA.",
+            "Préparation de pipelines de données d'approvisionnement à grande échelle sur sources SAP."
+          ],
+          tech: ["Python", "ML", "SAP Ariba", "Chatbot", "Data Engineering"]
+        },
+        {
+          role: "Développeur Freelance — Web & IA",
+          company: "Indépendant",
+          location: "Maroc",
+          date: "2025 – Aujourd'hui",
+          highlights: [
+            "Livraison d'une plateforme de gestion interne pour une flotte de tourisme maritime à Agadir (Next.js, Prisma, NextAuth).",
+            "Mise en production de VOLTA (fidélité commerçants) : React Native + Node.js + OTP SMS Twilio.",
+            "De bout en bout : cadrage produit, design, API, déploiement sur Railway."
+          ],
+          tech: ["Next.js", "Node.js", "React Native", "PostgreSQL", "Prisma"]
+        },
+        {
+          role: "Stagiaire Data Analyst",
+          company: "Transparence Informatique",
+          location: "Agadir, Maroc",
+          date: "Août – Sept 2024",
+          highlights: [
+            "Construction de dashboards interactifs Power BI / Excel pour le reporting interne.",
+            "Consolidation de données multi-sources et automatisation des workflows KPI récurrents."
+          ],
+          tech: ["Power BI", "Excel", "SQL"]
+        }
+      ]
+    },
+    education: {
+      eyebrow: "04 · Formation",
+      title: "Formé à l'IA et à l'autonomie",
+      description: "Deux parcours ingénieur : Big Data & IA au Maroc, puis IA avancée & systèmes autonomes en France.",
+      current: "En cours",
+      items: [
+        {
+          degree: "Master 2 — IA²VR",
+          field: "Intelligence Artificielle, Autonomie, Apprentissage & Vision Réactive",
+          school: "Université de Lorraine",
+          location: "Nancy, France",
+          date: "2026 – 2027",
+          current: true,
+          description: "Formation avancée en IA, robotique, apprentissage par renforcement, vision par ordinateur et systèmes autonomes. Pratique de la robotique avec ROS 2, Thymio et Pepper.",
+          skills: ["ROS 2", "Apprentissage par renforcement", "Vision par ordinateur", "Planification & contrôle", "Systèmes autonomes"]
+        },
+        {
+          degree: "Diplôme d'Ingénieur d'État",
+          field: "Sciences des Données, Big Data & Intelligence Artificielle",
+          school: "ENSA Tétouan — Université Abdelmalek Essaâdi",
+          location: "Tétouan, Maroc",
+          date: "2020 – 2026",
+          current: false,
+          description: "Cycle ingénieur de 5 ans : machine learning, deep learning, systèmes distribués, cloud, MLOps. Vice-Président du club AI Geeks (2024–2026) : ateliers, hackathons, mentorat.",
+          skills: ["Machine Learning", "Deep Learning", "Big Data", "MLOps", "Cloud"]
         }
       ]
     },
     skills: {
-      eyebrow: "02 · Compétences",
+      eyebrow: "05 · Compétences",
       title: "Expertise technique",
-      description: "Maîtrise de niveau ingénieur sur tout le cycle IA/ML — du fine-tuning de LLM aux pipelines de données en production.",
+      description: "Ingénierie IA complète — du fine-tuning de LLMs aux pipelines de données et aux agents incarnés.",
+      masteredLabel: "Maîtrisées",
+      learningLabel: "En apprentissage",
       categories: [
         {
           category: "IA & LLMs",
           skills: [
-            { name: "LLMs, RAG (FAISS, BM25, RRF)", level: 90 },
-            { name: "Fine-tuning LoRA / PEFT", level: 85 },
-            { name: "Text-to-SQL, NLP, Prompt Engineering", level: 88 },
-            { name: "Ollama, Hugging Face, LangChain", level: 82 }
+            "LLMs, RAG (FAISS, BM25, RRF)",
+            "Fine-tuning LoRA / PEFT",
+            "Text-to-SQL, NLP, Prompt Engineering",
+            "Ollama, Hugging Face, LangChain"
           ]
         },
         {
           category: "Data & Machine Learning",
           skills: [
-            { name: "Python, SQL", level: 95 },
-            { name: "Apache Spark", level: 82 },
-            { name: "scikit-learn, MLflow", level: 85 },
-            { name: "Power BI, Analyse de données", level: 80 }
+            "Python, SQL",
+            "Apache Spark",
+            "scikit-learn, MLflow",
+            "Power BI, Analyse de données"
           ]
         },
         {
           category: "Full-Stack & Ops",
           skills: [
-            { name: "FastAPI, Django, Node.js", level: 88 },
-            { name: "React, React Native (Expo)", level: 85 },
-            { name: "Docker, Linux, Git/GitHub", level: 87 },
-            { name: "AWS, Vercel, Railway", level: 75 }
+            "FastAPI, Django, Node.js",
+            "React, React Native (Expo)",
+            "Docker, Linux, Git/GitHub",
+            "AWS, Vercel, Railway"
           ]
         }
       ]
     },
     techStack: {
-      eyebrow: "03 · Stack technique",
+      eyebrow: "06 · Stack technique",
       title: "Mes outils",
-      description: "Les langages, frameworks et plateformes que j'utilise pour livrer des systèmes IA en production."
+      description: "Les langages, frameworks et plateformes que j'utilise pour livrer des systèmes intelligents en production."
     },
     projects: {
-      eyebrow: "04 · Projets",
+      eyebrow: "02 · Projets phares",
       title: "Projets d'ingénierie sélectionnés",
-      description: "Projets réels livrés à des entreprises et clients — systèmes LLM, apps mobiles et plateformes full-stack en production.",
+      description: "Projets réels livrés à des entreprises et clients — systèmes LLM, chatbots, apps mobiles et plateformes full-stack en production.",
       featuredBadge: "À la une",
       liveDemo: "Démo",
       viewCode: "Code",
@@ -480,6 +693,15 @@ const translations = {
           featured: true
         },
         {
+          key: "fala7bot",
+          title: "Fala7Bot — Assistant Sourcing OCP",
+          category: "ai",
+          categoryLabel: "IA & LLMs",
+          description: "Assistant interne et outillage ML développés pendant mon PFA au **Groupe OCP** pour l'équipe Sourcing SAP Ariba. Combine une interface chatbot et un modèle ML qui prédit les délais de traitement des RFP, améliorant le suivi des SLA et la visibilité achats. Préparation de données à l'échelle industrielle sur sources SAP.",
+          tech: ["Chatbot", "ML", "SAP Ariba", "Python", "Data Engineering"],
+          featured: true
+        },
+        {
           key: "sahbi",
           title: "SAHBI — Assistant vocal en Darija",
           category: "ai",
@@ -495,7 +717,7 @@ const translations = {
           categoryLabel: "Mobile",
           description: "Plateforme de fidélité livrée à un vrai client : app mobile en **React Native (Expo)** + API REST en **Node.js/Express/PostgreSQL** déployée sur Railway. OTP par SMS via **Twilio**, **QR codes rotatifs** et codes PIN quotidiens pour la validation des tampons. Livrée et en production.",
           tech: ["React Native", "Node.js", "PostgreSQL", "Twilio", "Railway"],
-          featured: true
+          featured: false
         },
         {
           key: "reviewsense",
@@ -526,68 +748,86 @@ const translations = {
         }
       ]
     },
-    timeline: {
-      eyebrow: "05 · Parcours",
-      title: "Mon chemin d'ingénieur",
-      description: "Des études d'ingénieur à la livraison de systèmes IA en production — les étapes clés qui ont façonné mon travail.",
-      quote: "Le meilleur moyen de prédire l'avenir, c'est de l'ingénierer.",
-      items: [
+    robotics: {
+      eyebrow: "07 · Robotique & systèmes autonomes",
+      title: "L'intelligence, incarnée",
+      description: "À l'Université de Lorraine (M2 IA²VR), j'étends mon travail en IA au monde physique — navigation autonome, planification, perception et interaction humain-robot avec ROS 2, Thymio et Pepper.",
+      signature: "Des données à l'intelligence. De l'intelligence à la robotique.",
+      areasTitle: "Domaines ciblés",
+      platformsTitle: "Plateformes robotiques",
+      statusMastered: "IA / Data — Maîtrisé",
+      statusLearning: "Robotique — En apprentissage (M2 IA²VR)",
+      galleryTitle: "Visuels de labo",
+      galleryHint: "Images et vidéos de séances de laboratoire et projets perso — ajoutés au fil du M2.",
+      addMedia: "Médias à venir",
+      areas: [
         {
-          title: "AgriData Consulting — Stage PFE",
-          subtitle: "Stagiaire Ingénieur IA · Agadir, Maroc",
-          date: "Fév – Juin 2026",
-          description: "Conception et mise en production d'AgriMind : plateforme on-premise Text-to-SQL et détection d'anomalies sur un SQL Server de ~987 tables. Déploiement de Qwen2.5-Coder 32B avec fallback Phi-3-mini fine-tuné en LoRA ; RAG hybride (FAISS + BM25 + RRF). Backend FastAPI (~33 endpoints), UI React, et 19 contrôles qualité basés sur Spark."
+          name: "ROS 2 & middleware",
+          description: "Architecture de nœuds, topics, services, lifecycle nodes, communication DDS."
         },
         {
-          title: "Groupe OCP — Stage PFA",
-          subtitle: "Stagiaire Data Science · Khouribga, Maroc",
-          date: "Juil – Sept 2025",
-          description: "Développement d'un modèle ML de prédiction des délais de traitement des appels d'offres (RFP) sur SAP Ariba Sourcing. Préparation de données d'approvisionnement à grande échelle, feature engineering, et amélioration du suivi des SLA."
+          name: "Planification & contrôle",
+          description: "Planification de trajectoires, évitement d'obstacles, contrôle en boucle fermée pour plateformes mobiles."
         },
         {
-          title: "Développeur Freelance — Web & IA",
-          subtitle: "Indépendant · Maroc",
-          date: "2025 – Aujourd'hui",
-          description: "Livraison d'une plateforme de gestion interne pour une flotte de tourisme maritime à Agadir (Next.js, Prisma, NextAuth) : réservations, opérations, reporting. En cours : livraison de la plateforme de fidélité VOLTA (React Native + Node.js) pour un client commerçant."
+          name: "Perception & vision",
+          description: "Fusion de capteurs, détection d'objets, cartographie — en prolongement de mon travail CV (YOLO, MediaPipe, OpenCV)."
         },
         {
-          title: "Transparence Informatique — Stage",
-          subtitle: "Stagiaire Data Analyst · Agadir, Maroc",
-          date: "Août – Sept 2024",
-          description: "Construction de dashboards interactifs Power BI / Excel, consolidation de données multi-sources, et automatisation des workflows de reporting KPI récurrents."
+          name: "Interaction humain-robot",
+          description: "Dialogue, gestes et interaction multimodale sur plateformes humanoïdes (Pepper)."
         },
         {
-          title: "ENSA Tétouan — Diplôme d'Ingénieur d'État",
-          subtitle: "Sciences des Données, Big Data & IA · Vice-Président du club AI Geeks",
-          date: "2020 – 2026",
-          description: "Cycle ingénieur de 5 ans (Diplôme d'Ingénieur d'État) en Sciences des Données, Big Data & IA à l'Université Abdelmalek Essaâdi. Cursus : machine learning, deep learning, systèmes distribués, cloud et MLOps. Vice-Président du club AI Geeks (2024–2026) : ateliers, hackathons, mentorat étudiant. Diplômé en juin 2026."
+          name: "Apprentissage par renforcement",
+          description: "Apprentissage de politiques pour agents autonomes, transfert simulation → réel."
+        },
+        {
+          name: "IA incarnée",
+          description: "Intégrer LLMs et RAG dans des agents physiques — ancrer le langage dans les boucles sensorimotrices."
+        }
+      ],
+      platforms: [
+        {
+          name: "Thymio II",
+          description: "Robot mobile éducatif — intégration ROS 2, capteurs, navigation autonome.",
+          status: "learning"
+        },
+        {
+          name: "Pepper",
+          description: "Robot social humanoïde — parole, perception et interaction multimodale.",
+          status: "learning"
+        },
+        {
+          name: "ROS 2 (Humble / Jazzy)",
+          description: "Middleware robotique — nœuds, actions, Nav2, simulation Gazebo.",
+          status: "learning"
         }
       ]
     },
     certifications: {
-      eyebrow: "06 · Diplôme & certifications",
-      title: "Certifications et diplôme",
-      description: "Reconnaissance formelle des compétences que j'apporte aux systèmes IA en production.",
+      eyebrow: "08 · Diplômes & certifications",
+      title: "Certifications et diplômes",
+      description: "Reconnaissance formelle des compétences que j'apporte aux systèmes IA et robotiques en production.",
       statusCompleted: "Obtenu",
       statusInProgress: "En cours"
     },
     testimonials: {
-      eyebrow: "07 · Recommandations",
+      eyebrow: "09 · Recommandations",
       title: "Ce qu'on dit de moi",
       description: "Retours de mentors, collègues et clients avec qui j'ai travaillé.",
       cta: "Envie de travailler ensemble ou de laisser une recommandation ?",
       ctaButton: "Me contacter"
     },
     contact: {
-      eyebrow: "08 · Contact",
-      title: "Construisons quelque chose ensemble",
-      description: "Ouvert aux postes en CDI en IA/Data et aux missions freelance — systèmes LLM, plateformes data et applications full-stack.",
+      eyebrow: "10 · Contact",
+      title: "Construisons des systèmes intelligents ensemble",
+      description: "Ouvert aux postes en IA, Data et Robotique et aux missions freelance — systèmes LLM, plateformes data, agents autonomes et applications full-stack.",
       infoTitle: "Informations de contact",
-      infoIntro: "Discutons de votre prochain projet ou dites simplement bonjour !",
+      infoIntro: "Discutons de votre prochain projet, ou dites simplement bonjour.",
       email: "Email",
       whatsapp: "WhatsApp",
       location: "Localisation",
-      locationValue: "Agadir / Tétouan, Maroc",
+      locationValue: "Nancy, France · Agadir, Maroc",
       followMe: "Suivez-moi sur",
       quickResponseTitle: "Réponse rapide",
       quickResponseBody: "Je réponds généralement sous 24 h. Pour les demandes urgentes, contactez-moi par WhatsApp.",
@@ -616,11 +856,12 @@ const translations = {
       }
     },
     footer: {
-      tagline: "Ingénieur Big Data & IA — systèmes LLM, plateformes data et applications full-stack livrés en production.",
-      quote: "« Le meilleur moyen de prédire l'avenir, c'est de l'inventer. » — Alan Kay",
+      tagline: "Ingénieur IA, Big Data & Robotique — systèmes intelligents, de la donnée aux agents autonomes.",
+      quote: "« Des données à l'intelligence. De l'intelligence à la robotique. »",
       nav: {
         about: "À propos",
         projects: "Projets",
+        robotics: "Robotique",
         skills: "Compétences",
         contact: "Contact"
       }
@@ -628,6 +869,8 @@ const translations = {
     navbar: {
       about: "À propos",
       projects: "Projets",
+      robotics: "Robotique",
+      experience: "Expérience",
       skills: "Compétences",
       contact: "Contact"
     }

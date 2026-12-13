@@ -7,15 +7,14 @@ export default function LanguageToggle({ language, setLanguage }) {
   return (
     <button
       onClick={toggle}
-      className="fixed bottom-6 left-6 z-40 h-11 px-4 font-mono text-xs tracking-widest uppercase rounded-chip border transition-colors"
+      className="fixed bottom-6 left-6 z-40 h-11 px-4 font-mono text-xs tracking-widest uppercase rounded-pill border transition-colors glass-strong"
       style={{
-        backgroundColor: "var(--surface)",
         borderColor: "var(--hairline-strong)",
         color: "var(--fg)"
       }}
       aria-label={`Switch language to ${label}`}
     >
-      {label}
+      <span style={{ color: "var(--electric)" }}>◉</span> {label}
     </button>
   );
 }
