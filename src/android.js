@@ -289,6 +289,7 @@ export function mount(canvas, gl) {
   ])
     add(scene, new T.DirectionalLight(color, power), x, y, z);
   add(head, new T.PointLight(0x008aff, 0.21, 1), 0, -0.08, 1.23);
+  const rim = add(scene, new T.PointLight(0x298bff, 5, 7), 2, 1, 1);
   let x = 0,
     y = 0,
     frame,
@@ -302,6 +303,9 @@ export function mount(canvas, gl) {
     if (time - last < 32) return;
     last = time;
     const t = time * 0.001;
+    rim.position.set(2.4 + x * 2, 1.2 - y * 2, 1.3 + Math.sin(t * 0.75) * 0.6);
+    rim.intensity = 4.5 + Math.sin(t * 1.6);
+    body.rotation.y = -0.31 + 0.024 * Math.sin(t * 0.68);
     body.position.y = -1.34 + 0.021 * Math.sin(t * 1.65);
     head.rotation.y +=
       (-0.31 + x * 0.46 + 0.055 * Math.sin(t * 0.8) - head.rotation.y) * 0.07;

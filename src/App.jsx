@@ -14,6 +14,8 @@ import {
 } from "react-icons/fi";
 import "@fontsource-variable/manrope";
 import translations from "./translations";
+import Experiment, { Vision } from "./Experiment";
+import { motion } from "framer-motion";
 import Diagram from "./Diagram";
 const mail = "yassinechmirrou1@gmail.com";
 const asset = import.meta.env.BASE_URL;
@@ -86,31 +88,6 @@ function Android({ paused }) {
     </div>
   );
 }
-function ThymioVisual() {
-  const [hasMedia, setHasMedia] = useState(false);
-  useEffect(() => {
-    let active = true;
-    fetch(asset + "thymio.gif", { method: "HEAD" })
-      .then((r) => {
-        if (active && r.ok) setHasMedia(true);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
-  if (hasMedia) {
-    return (
-      <img
-        className="diagram thymio-media"
-        src={asset + "thymio.gif"}
-        alt=""
-        loading="lazy"
-      />
-    );
-  }
-  return <Diagram mode={0} />;
-}
 export default function App() {
   const [fr, language] = useState(location.search.includes("lang=fr")),
     [menu, toggle] = useState(false),
@@ -137,6 +114,17 @@ export default function App() {
       t("RFP data", "Données RFP"),
       t("Time prediction", "Estimation du délai"),
     ],
+    reviewsense: [
+      t("Reviews", "Avis"),
+      "scikit-learn / TextBlob",
+      "Django REST",
+      "React",
+    ],
+    "rag-chatbot": [
+      "LangChain",
+      t("Vector search", "Recherche vectorielle"),
+      "FastAPI",
+    ],
     cheating: ["MediaPipe", "CNN + LSTM"],
     volta: ["React Native", "Express", "PostgreSQL"],
     sahbi: ["Darija", "Whisper + LoRA", t("Transcription", "Transcription")],
@@ -152,8 +140,8 @@ export default function App() {
     [
       "Thymio II",
       t(
-        "How can a mobile robot reach a target while avoiding obstacles? This schematic shows a planned detour and simulated LiDAR rays. My Thymio coursework focuses on sensing, ROS 2 and autonomous navigation.",
-        "Comment atteindre une cible en évitant les obstacles ? Le schéma illustre un détour planifié et des rayons LiDAR simulés. Sur Thymio, j’étudie les capteurs, ROS 2 et la navigation autonome.",
+        "How can a mobile robot reach a target while avoiding obstacles? A* plans a route on a known map. The LiDAR counter shows how many simulated rays hit an obstacle. My Thymio coursework focuses on sensing, ROS 2 and autonomous navigation.",
+        "Comment atteindre une cible en évitant les obstacles ? A* planifie un trajet sur une carte connue. Le compteur LiDAR indique combien de rayons simulés rencontrent un obstacle. Sur Thymio, j’étudie les capteurs, ROS 2 et la navigation autonome.",
       ),
     ],
     [
@@ -166,19 +154,34 @@ export default function App() {
     [
       t("Robot arm", "Bras articulé"),
       t(
-        "Planning and control. This two-joint illustration shows how joint rotations combine to move a gripper.",
-        "Planification et commande. Cette illustration montre comment les rotations de deux articulations déplacent une pince.",
+        "Planning and control. The shoulder and elbow position the gripper. The wrist compensates for their rotations to keep its orientation steady.",
+        "Planification et commande. L’épaule et le coude positionnent la pince. Le poignet compense leurs rotations pour maintenir son orientation.",
       ),
     ],
     [
       "Computer Vision",
       t(
-        "Illustrative tracking boxes. In my exam project, YOLO detects objects while MediaPipe extracts pose landmarks for temporal analysis.",
-        "Exemple de suivi par boîtes englobantes. Dans mon projet de surveillance d’examens, YOLO détecte les objets et MediaPipe extrait les points de posture pour l’analyse temporelle.",
+        "Simulated tracking boxes and keypoints. In my exam project, YOLO detects objects while MediaPipe extracts pose landmarks for temporal analysis.",
+        "Suivi simulé par boîtes englobantes et points clés. Dans mon projet de surveillance d’examens, YOLO détecte les objets et MediaPipe extrait les points de posture pour l’analyse temporelle.",
+      ),
+    ],
+    [
+      t("Neural network", "Réseau neuronal"),
+      t(
+        "Explore five fully connected layers. Adjust signal speed to follow activations from input to output. This visual simulation uses no trained weights.",
+        "Explore cinq couches entièrement connectées. Ajuste la vitesse pour suivre les activations de l’entrée à la sortie. Cette simulation visuelle n’utilise aucun poids entraîné.",
       ),
     ],
   ];
   useEffect(() => {
+    document.title =
+      "Yassine Chmirrou — " +
+      t(
+        "AI, Big Data & Robotics Engineer",
+        "Ingénieur IA, Big Data et Robotique",
+      );
+    document.querySelector("link[rel=canonical]").href =
+      "https://yassine1mac.github.io/portfolio-yassine/" + t("", "?lang=fr");
     document.documentElement.lang = t("en", "fr");
     history.replaceState(
       null,
@@ -189,7 +192,8 @@ export default function App() {
       t(
         "AI, Big Data, Computer Vision and Robotics projects by Yassine Chmirrou.",
         "Projets IA, Big Data, vision par ordinateur et robotique de Yassine Chmirrou.",
-      ) + " AgriMind, Spark, OCP Group, Université de Lorraine.";
+      ) +
+      " AgriMind, Spark, OCP Group, Université de Lorraine. A* · AI & Robotics Research Lab.";
   }, [fr]);
   useEffect(() => {
     const m = matchMedia("(prefers-reduced-motion: reduce)"),
@@ -423,13 +427,36 @@ export default function App() {
             </button>
             <small>{project.categoryLabel}</small>
             <h3 id="case">{project.title}</h3>
-            {selected === "cheating" && <Diagram mode={3} />}
+            {selected === "cheating" && <Vision t={t} paused={paused} />}
             {architecture[selected] && (
-              <ol className="pipeline">
-                {architecture[selected].map((node) => (
-                  <li key={node}>{node}</li>
-                ))}
-              </ol>
+              <>
+                {selected === "agrimind" && <small>01 / Text-to-SQL</small>}
+                <ol className="pipeline">
+                  {architecture[selected].map((node, i) => (
+                    <li key={node} style={{ "--step": i }}>
+                      {node}
+                    </li>
+                  ))}
+                </ol>
+                {selected === "agrimind" && (
+                  <>
+                    <small>
+                      02 / {t("Data quality", "Qualité des données")}
+                    </small>
+                    <ol className="pipeline">
+                      {[
+                        "SQL Server",
+                        "Apache Spark",
+                        t("19 checks", "19 contrôles"),
+                      ].map((node, i) => (
+                        <li key={node} style={{ "--step": i }}>
+                          {node}
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )}
+              </>
             )}
             {selected === "agrimind" && (
               <div className="metric">
@@ -449,9 +476,11 @@ export default function App() {
         </section>
         <section id="lab">
           <small>
-            03 / {t("Interactive illustrations", "Illustrations interactives")}
+            03 / {t("Interactive experiments", "Expériences interactives")}
           </small>
-          <h2>{nav.lab}</h2>
+          <h2>
+            AI & Robotics <span>Research Lab</span>
+          </h2>
           <div className="actions">
             {topics.map(([name], i) => (
               <button
@@ -465,15 +494,35 @@ export default function App() {
             ))}
           </div>
           <article className="split">
-            {lab === 0 ? <ThymioVisual /> : <Diagram mode={lab} />}
+            <Experiment mode={lab} paused={paused} t={t} />
             <div>
               <small>
-                {lab === 3
-                  ? "Computer Vision"
+                {lab >= 3
+                  ? t("Simulated demonstration", "Démonstration simulée")
                   : t("In training · Master 2", "En apprentissage · Master 2")}
               </small>
               <h3>{topics[lab][0]}</h3>
               <p>{topics[lab][1]}</p>
+              {lab === 0 && (
+                <details>
+                  <summary>
+                    {t("Navigation schematic", "Schéma de navigation")}
+                  </summary>
+                  {!paused &&
+                  Object.keys(
+                    import.meta.glob("../public/thymio.gif", { query: "?url" }),
+                  ).length > 0 ? (
+                    <img src={asset + "thymio.gif"} alt="Thymio II" />
+                  ) : (
+                    <Diagram mode={0} />
+                  )}
+                </details>
+              )}
+              <button className="btn" onClick={() => pause(!paused)}>
+                {paused
+                  ? t("Enable motion", "Activer les animations")
+                  : t("Pause motion", "Suspendre les animations")}
+              </button>
             </div>
           </article>
         </section>
@@ -529,7 +578,13 @@ export default function App() {
               ),
             }[e.company];
             return (
-              <details key={e.company}>
+              <motion.details
+                initial={false}
+                whileInView={paused ? {} : { opacity: [0.5, 1], y: [22, 0] }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.65 }}
+                key={e.company}
+              >
                 <summary>
                   <span className="exp-head">
                     {e.company} · {e.role} <small>{e.date}</small>
@@ -539,7 +594,7 @@ export default function App() {
                 {e.highlights.map((h) => (
                   <p key={h}>{h}</p>
                 ))}
-              </details>
+              </motion.details>
             );
           })}
         </section>

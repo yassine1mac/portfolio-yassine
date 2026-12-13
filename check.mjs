@@ -52,10 +52,46 @@ try {
       !(await cv.body()).toString("ascii", 0, 4).startsWith("%PDF")
     )
       throw Error("CV");
+    const tabs = page.locator("#lab > .actions button");
+    await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
+    await page.locator(".map button").nth(72).click();
+    await page.locator(".navigation .primary").click();
+    await page.waitForSelector('.map button[aria-label="1 × 7 · Robot"]');
+    await page.locator(".navigation button.btn").last().click();
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const i of [0, 2, 4, 3]) {
+        await tabs.nth(i).click();
+        await page.locator("#lab article").scrollIntoViewIfNeeded();
+        if ([2, 4].includes(i)) await page.waitForSelector(".viewport canvas");
+        await page.waitForTimeout(650);
+        await page
+          .locator("#lab article")
+          .screenshot({ path: "/tmp/lab-" + width + "-" + i + ".png" });
+      }
+    }
+    await page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        return type === "webgl2" ? null : get.call(this, type, ...args);
+      };
+    });
+    await page.reload();
+    await tabs.nth(2).click();
+    await page.waitForSelector(".still svg");
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const width of [1440, 900, 390, 320]) {
       await page.setViewportSize({ width, height: 844 });
       await page.locator(".lang").click();
+      const href = await page.locator("a[download]").getAttribute("href");
+      const lang = await page.locator("html").getAttribute("lang");
+      if (
+        !href.endsWith("cv-" + lang + ".pdf") ||
+        !(await (await page.request.get(new URL(href, page.url()).href)).body())
+          .toString("ascii", 0, 4)
+          .startsWith("%PDF")
+      )
+        throw Error("Localized CV");
       console.log(
         width,
         await page.evaluate(() => [
@@ -78,9 +114,10 @@ try {
       if (width === 390) await page.screenshot({ path: "/tmp/mobile.png" });
       for (const b of await page.locator("button.row").all()) {
         await b.click();
-        await page.locator("dialog button").click();
+        await page.locator("dialog > button").click();
       }
-      for (const b of await page.locator("#lab button").all()) await b.click();
+      for (const b of await page.locator("#lab > .actions button").all())
+        await b.click();
       await page.evaluate(() => scrollTo(0, 0));
     }
   }
