@@ -490,9 +490,43 @@ export default function App() {
         <section id="contact">
           <small>05 / Contact</small>
           <h2>{contact}</h2>
-          <a href={"mailto:" + mail}>
-            {mail} <FiArrowUpRight />
-          </a>
+          <p className="contact-location">
+            {t(
+              "Nancy, France · Available from mid-March 2027",
+              "Nancy, France · Disponible dès mi-mars 2027",
+            )}
+          </p>
+          <ul className="contact-list">
+            <li>
+              <a href={"mailto:" + mail}>
+                <FiMail />
+                {mail}
+                <FiArrowUpRight />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/yassinechmirrou"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FiLinkedin />
+                linkedin.com/in/yassinechmirrou
+                <FiArrowUpRight />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/yassine1mac"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FiGithub />
+                github.com/yassine1mac
+                <FiArrowUpRight />
+              </a>
+            </li>
+          </ul>
         </section>
       </main>
     </div>

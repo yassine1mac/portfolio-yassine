@@ -337,8 +337,40 @@ summary small {
 #contact {
   background: radial-gradient(at bottom right, #103677, transparent);
 }
-#contact a {
-  font-size: clamp(17px, 3vw, 44px);
+.contact-location {
+  color: #c3d6ed;
+  font-size: clamp(14px, 1.6vw, 18px);
+  margin: -24px 0 36px;
+  font-weight: 600;
+}
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.contact-list a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid #25304a;
+  font-size: clamp(17px, 2.4vw, 32px);
+  word-break: break-all;
+}
+.contact-list li:last-child a {
+  border-bottom: 1px solid #25304a;
+}
+.contact-list a > svg:first-child {
+  color: #65baff;
+  flex-shrink: 0;
+  font-size: clamp(20px, 2vw, 26px);
+}
+.contact-list a > svg:last-child {
+  margin-left: auto;
+  color: #65baff;
+  flex-shrink: 0;
 }
 @keyframes rise {
   from {
