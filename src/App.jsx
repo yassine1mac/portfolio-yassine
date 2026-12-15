@@ -197,12 +197,19 @@ export default function App() {
       "",
       location.pathname + t("", "?lang=fr") + location.hash,
     );
-    document.querySelector("meta[name=description]").content =
-      t(
-        "AI, Big Data, Computer Vision and Robotics projects by Yassine Chmirrou.",
-        "Projets IA, Big Data, vision par ordinateur et robotique de Yassine Chmirrou.",
-      ) +
-      " AgriMind, Spark, OCP Group, Université de Lorraine. A* · AI & Robotics Research Lab.";
+    const description = t(
+      "Yassine Chmirrou, AI and Big Data engineer in Nancy, France. Explore AgriMind, Fala7Bot and robotics simulations alongside his studies at Université de Lorraine.",
+      "Yassine Chmirrou, ingénieur IA et Big Data à Nancy, en M2 à l’Université de Lorraine. Découvrez AgriMind, Fala7Bot et ses simulations de robotique.",
+    );
+    document.querySelector('meta[name="description"]').content = description;
+    document.querySelector('meta[property="og:description"]').content = description;
+    document.querySelector('meta[name="twitter:description"]').content = description;
+    document.querySelector('meta[property="og:title"]').content = document.title;
+    document.querySelector('meta[name="twitter:title"]').content = document.title;
+    document.querySelector('meta[property="og:url"]').content =
+      document.querySelector("link[rel=canonical]").href;
+    document.querySelector('meta[property="og:locale"]').content = t("en_US", "fr_FR");
+    document.querySelector('meta[property="og:locale:alternate"]').content = t("fr_FR", "en_US");
   }, [fr]);
   useEffect(() => {
     const m = matchMedia("(prefers-reduced-motion: reduce)"),
