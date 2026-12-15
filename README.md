@@ -1,4 +1,10 @@
-# Yassine Chmirrou · AI & Robotics Research Lab
+# Yassine Chmirrou · Ingénieur IA et Big Data à Nancy
+
+[Portfolio en français](https://yassine1mac.github.io/portfolio-yassine/?lang=fr) · [English portfolio](https://yassine1mac.github.io/portfolio-yassine/) · [LinkedIn](https://www.linkedin.com/in/yassinechmirrou) · [GitHub](https://github.com/yassine1mac)
+
+Diplômé de l’ENSA Tétouan en 2026, je poursuis un Master 2 en intelligence artificielle, vision et robotique à l’Université de Lorraine, à Nancy. Mes projets explorent deux façons de rendre les données agricoles accessibles. AgriMind transforme des questions en requêtes SQL. Fala7Bot recherche des passages dans des documents pour construire ses réponses.
+
+## AI & Robotics Research Lab
 
 Portfolio interactif bilingue consacré à l’intelligence artificielle, au Big Data et à la robotique. Les études de cas s’appuient sur les descriptions professionnelles du dépôt. Les expériences du laboratoire sont des simulations pédagogiques locales.
 
